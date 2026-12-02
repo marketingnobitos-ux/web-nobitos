@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "node scripts/content-dates.mjs && next build",
+    "content:dates": "node scripts/content-dates.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

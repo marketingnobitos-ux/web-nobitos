@@ -2,6 +2,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { brandFromHost, siteOrigin } from "@/lib/seo";
+import { contentLastModified } from "@/lib/content-dates";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Detail menu /menu/<id> sengaja tidak dicantumkan: halaman itu noindex (audit F6.14).
   const photoCount = anglo ? 0 : await prisma.galleryPhoto.count({ where: { album: { brandId: brand.id } } });
 
-  const lastModified = brand.updatedAt;
+  // Paling baru dari profil brand, teks halaman, ubahan Admin, dan commit kode brand/template (bukan Brand.updatedAt saja).
+  const lastModified = await contentLastModified(brand);
   return [
     { url: url("/"), lastModified, changeFrequency: "weekly", priority: 1 },
     { url: url("/menu"), lastModified, changeFrequency: "weekly", priority: 0.9 },

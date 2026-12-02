@@ -18,3 +18,6 @@ next-env.d.ts
 # misc
 .DS_Store
 npm-debug.log*
+
+# dibuat saat build (scripts/content-dates.mjs)
+/src/data/content-dates.json
