@@ -68,8 +68,11 @@ Cek status: `"$HOME/.claude/skills/seo/scripts/claude-seo" run google_auth.py --
   sudah dicoba 2 Des: CSS ikut terkirim dua kali di payload RSC (HTML 28 jadi 69 KB gzip), jangan dipakai.
   Perbaikan besar = pecah CSS global per template + keluarkan framer-motion dari layout umum; terhalang draf
   TUNGKU (globals.css, Reveal.tsx), kerjakan setelah draf itu selesai.
-- GBP "Pembaruan Google" di 6 profil: kolom alamat lebih dari 80 karakter (alamat dobel). Ubah alamat bisa
-  memicu verifikasi ulang, tunggu keputusan Fran.
+- GBP "Pembaruan Google" di 6 profil: kolom alamat lebih dari 80 karakter (alamat dobel). Keputusan Fran 3 Des:
+  biarkan dulu (ubah alamat bisa memicu verifikasi ulang, manfaat kecil). Rapikan saat klaim APW Kesambi /
+  buat profil Kejaksan & APW Sumber (verifikasi memang terjadi), mulai 1 profil ulasan paling sedikit, tunggu
+  1–2 minggu. Langsung rapikan hanya kalau Google memaksa (profil ditangguhkan / wajib perbaiki alamat).
+  Isi nanti: "Alamat baris 1" = jalan + nomor saja.
 - Selesai 2 Des: Ciperna `addressLocality` Cirebon; deskripsi Beranda APW; link website GBP Bolu Kartini,
   Bolu Kedawung, Bakmi Kartini diganti ke domain .web.id; jam GBP Aminoto 10.00–22.00 (Jumat 12.45);
   jam dan telepon GBP Bolu Kartini, Bolu Kedawung, Bakmi Kartini disamakan dengan website.
