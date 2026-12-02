@@ -61,7 +61,7 @@ export function Img({
       height={height}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
-      decoding="async"
+      decoding={priority ? undefined : "async"}
       className={`object-cover ${className}`}
     />
   );
@@ -183,7 +183,7 @@ export function Plate({
       height={1100}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
-      decoding="async"
+      decoding={priority ? undefined : "async"}
       style={{ animationDuration: `${speed}s` }}
       className={`dk-plate dk-spin ${reverse ? "[animation-direction:reverse]" : ""} aspect-square rounded-full ${className}`}
     />
