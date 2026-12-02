@@ -23,15 +23,19 @@ export function repoWebp(url: string): string {
 
 /**
  * srcSet responsif: gambar upload (400/1000/1920 WebP), foto bawaan repo di /placeholder
- * dan /brand/galeri (WebP 800px + 1600px), atau foto brand di /brands yang punya salinan 400px
+ * dan /brand/galeri (WebP 800px + 1600px), atau foto brand di /brands yang punya salinan 400px/640px
  * (daftar di data/image-variants.json, dibuat `npm run images:variants`). Undefined untuk URL lain.
  */
 export function imageSrcSet(url: string): string | undefined {
   if (/^\/(placeholder|brand\/galeri)\//.test(url) && url.endsWith(".jpg")) {
     return `${repoWebp(url.replace(/\.jpg$/, "-800.jpg"))} 800w, ${repoWebp(url)} 1600w`;
   }
-  const width = (BRAND_PHOTO_WIDTHS as Record<string, number>)[url];
-  if (width) return `${url.replace(/\.webp$/, "-400.webp")} 400w, ${url} ${width}w`;
+  // Daftar lebar tersedia; yang terakhir = file asli, sisanya salinan "<nama>-<lebar>.webp".
+  const widths = (BRAND_PHOTO_WIDTHS as Record<string, number[]>)[url];
+  if (widths) {
+    const original = widths[widths.length - 1];
+    return widths.map((w) => `${w === original ? url : url.replace(/\.webp$/, `-${w}.webp`)} ${w}w`).join(", ");
+  }
   if (!url.startsWith("/uploads/")) return undefined;
   return IMAGE_WIDTHS.map((w) => `${imageVariant(url, w)} ${w}w`).join(", ");
 }

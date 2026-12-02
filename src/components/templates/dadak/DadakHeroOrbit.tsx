@@ -1,7 +1,10 @@
 import { preload } from "react-dom";
 import { Btn, Plate, WRAP } from "@/components/templates/dadak/shared";
 import { AMINOTO_IMAGES } from "@/data/brands/aminoto";
+import { imageSrcSet } from "@/lib/image";
 import { trackName } from "@/lib/track";
+
+const HERO_PLATE_SIZES = "(min-width: 768px) 600px, 66vw";
 
 type Props = {
   title: string;
@@ -18,7 +21,13 @@ type Props = {
  */
 export default function DadakHeroOrbit({ title, sub, cta, orbit }: Props) {
   const { plates } = AMINOTO_IMAGES;
-  preload(plates.lele.src, { as: "image", fetchPriority: "high" });
+  // Piring lele = elemen LCP. Preload memakai srcSet yang sama dengan <img>, supaya HP mengunduh salinan kecil.
+  preload(plates.lele.src, {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: imageSrcSet(plates.lele.src),
+    imageSizes: HERO_PLATE_SIZES,
+  });
   const [top, bottom] = orbit.words;
 
   return (
@@ -48,7 +57,7 @@ export default function DadakHeroOrbit({ title, sub, cta, orbit }: Props) {
           </text>
         </svg>
 
-        <Plate image={plates.lele} priority speed={90} sizes="(min-width: 768px) 600px, 66vw" className="relative h-full w-full" />
+        <Plate image={plates.lele} priority speed={90} sizes={HERO_PLATE_SIZES} className="relative h-full w-full" />
 
         {/* Piring kecil mengambang */}
         <div className="dk-bob absolute -right-[16%] -top-[10%] w-[34%] [animation-delay:-2s] md:-right-[46%] md:top-[4%] md:w-[40%]">

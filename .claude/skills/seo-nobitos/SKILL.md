@@ -53,8 +53,17 @@ Cek status: `"$HOME/.claude/skills/seo/scripts/claude-seo" run google_auth.py --
 
 - APW: telepon kosong di JSON-LD kedua cabang (menunggu nomor WA dari Fran).
 - Bolu: 20 gambar `/placeholder/` di halaman publik (menunggu foto asli).
-- Bakmi Ciperna: `addressLocality` kosong (isi "Kabupaten Cirebon" di Admin).
-- APW: deskripsi Beranda generik dan 163 karakter (Admin > Isi Halaman).
+- GBP (cek 2 Des): Bolu Stasiun Kejaksan dan APW Sumber belum punya profil di Maps. APW Kesambi ada tapi belum
+  diklaim ("Klaim bisnis ini"). Bakmi Ciperna ada sebagai "Bakmi Jowo Pak Joko Temanggung", dipegang akun lain.
+  Link website untuk APW Kesambi dan Ciperna sudah diusulkan lewat "Sarankan edit" (menunggu Google).
+- Search Console (2 Des): Bolu hanya / dan /cerita terindeks; /menu, /cabang, /galeri "Ditemukan - tidak diindeks",
+  sudah diminta indeks 2 Des. Domain lain: semua halaman terindeks (sisa = og-image, font, /5 404, wajar).
+- PageSpeed mobile (2 Des): Bolu 99, Bakmi 99, APW 94, Aminoto 86 (LCP 3,8 dtk, gambar bisa hemat 135 KiB).
+- GBP "Pembaruan Google" di 6 profil: kolom alamat lebih dari 80 karakter (alamat dobel). Ubah alamat bisa
+  memicu verifikasi ulang, tunggu keputusan Fran.
+- Selesai 2 Des: Ciperna `addressLocality` Cirebon; deskripsi Beranda APW; link website GBP Bolu Kartini,
+  Bolu Kedawung, Bakmi Kartini diganti ke domain .web.id; jam GBP Aminoto 10.00–22.00 (Jumat 12.45);
+  jam dan telepon GBP Bolu Kartini, Bolu Kedawung, Bakmi Kartini disamakan dengan website.
 
 ## Aturan kerja
 
