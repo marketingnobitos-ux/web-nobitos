@@ -58,7 +58,7 @@ Cek status: `"$HOME/.claude/skills/seo/scripts/claude-seo" run google_auth.py --
   Link website untuk APW Kesambi dan Ciperna sudah diusulkan lewat "Sarankan edit" (menunggu Google).
 - Search Console (2 Des): Bolu hanya / dan /cerita terindeks; /menu, /cabang, /galeri "Ditemukan - tidak diindeks",
   sudah diminta indeks 2 Des. Domain lain: semua halaman terindeks (sisa = og-image, font, /5 404, wajar).
-- PageSpeed mobile (2 Des): Bolu 99, Bakmi 99, APW 94, Aminoto 89 (LCP 3,3 dtk; sebelum salinan 640 px: 86).
+- PageSpeed mobile (2 Des): Bolu 99, Bakmi 99, APW 94, Aminoto 90 (LCP 3,3 dtk, FCP 1,2 dtk; 86 sebelum salinan 640 px, 89 sebelum dd54ad0).
   Sisa LCP Aminoto bukan gambar: semua brand mengunduh JS yang sama (±211 KB gzip, termasuk framer-motion)
   dan CSS Tailwind gabungan semua template (21 KB gzip). JS siap sebelum CSS, jalan dulu, layar pertama baru
   tergambar ±1 dtk kemudian (uji HP lambat lokal: CSS selesai 1,1 dtk, FCP 2,1 dtk). `experimental.inlineCss`
