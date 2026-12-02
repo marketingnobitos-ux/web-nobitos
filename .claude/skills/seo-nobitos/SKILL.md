@@ -41,12 +41,14 @@ file ini memberi konteks proyek supaya hasilnya tepat dan aman.
 4. Search Console (Fran): halaman terindeks, status sitemap, kata kunci. Google Business Profile tiap cabang: jam, telepon, link website.
 5. Untuk analisis lebih dalam: `/seo local <url>` (paling relevan: rumah makan), `/seo schema <url>`, `/seo page <url>`, `/seo audit <url>`.
 
-## Kredensial Google (belum dipasang per 2 Des 2026)
+## Kredensial Google (API key dipasang 3 Des 2026)
 
-Tanpa API key, PageSpeed sering kena kuota harian bersama. Fran membuat API key sendiri di Google Cloud Console
-(aktifkan PageSpeed Insights API + Chrome UX Report API), lalu menyimpannya di
-`C:\Users\LENOVO\.config\claude-seo\google-api.json` sebagai `{"api_key": "..."}`. Claude tidak membuat atau mengetik key.
-Search Console API butuh OAuth (`google_auth.py --auth --creds client_secret.json`), dijalankan Fran.
+API key "SEO PageSpeed CrUX (Claude)" di proyek Google Cloud `marketing-nobitos-apps` (akun Marketing Nobitos),
+dibatasi hanya PageSpeed Insights API + Chrome UX Report API. Tersimpan di
+`C:\Users\LENOVO\.config\claude-seo\google-api.json` (di luar repo, jangan di-commit). Dibuat Claude atas permintaan Fran.
+Uji: `"$HOME/.claude/skills/seo/scripts/claude-seo" run pagespeed_check.py https://<domain>/ --strategy mobile`.
+CrUX (data pengunjung nyata) belum ada: trafik Chrome 4 domain masih di bawah ambang Google.
+Search Console API butuh OAuth (`google_auth.py --auth --creds client_secret.json`), belum dipasang.
 Cek status: `"$HOME/.claude/skills/seo/scripts/claude-seo" run google_auth.py --check`.
 
 ## Temuan terbuka (2 Des 2026)
@@ -54,7 +56,8 @@ Cek status: `"$HOME/.claude/skills/seo/scripts/claude-seo" run google_auth.py --
 - APW: telepon kosong di JSON-LD kedua cabang (menunggu nomor WA dari Fran).
 - Bolu: 20 gambar `/placeholder/` di halaman publik (menunggu foto asli).
 - GBP (cek 2 Des): Bolu Stasiun Kejaksan dan APW Sumber belum punya profil di Maps. APW Kesambi ada tapi belum
-  diklaim ("Klaim bisnis ini"). Bakmi Ciperna ada sebagai "Bakmi Jowo Pak Joko Temanggung", dipegang akun lain.
+  diklaim ("Klaim bisnis ini"). Bakmi Ciperna ada sebagai "Bakmi Jowo Pak Joko Temanggung", dipegang pemilik mitra
+  (cabang kerja sama/franchise, bukan tugas tertunda; ubah lewat pemilik mitra atau "Sarankan edit").
   Link website untuk APW Kesambi dan Ciperna sudah diusulkan lewat "Sarankan edit" (menunggu Google).
 - Search Console (2 Des): Bolu hanya / dan /cerita terindeks; /menu, /cabang, /galeri "Ditemukan - tidak diindeks",
   sudah diminta indeks 2 Des. Domain lain: semua halaman terindeks (sisa = og-image, font, /5 404, wajar).
