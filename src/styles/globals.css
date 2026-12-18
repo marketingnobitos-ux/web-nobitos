@@ -134,6 +134,9 @@ html.lenis body {
   .bg-paper-deep {
     background-color: var(--paper-deep);
   }
+  .tk-letter {
+    display: inline-block;
+  }
   /* Nama brand di hero terang: tanpa overlay, hanya pendar putih tipis supaya terbaca di atas foto. */
   .tk-hero-name {
     text-shadow:
@@ -142,20 +145,56 @@ html.lenis body {
   }
 }
 
-/* Tungku: gerak ringan, hanya kalau pengguna tidak meminta reduced-motion. */
+/* Tungku: gerak jelas tapi halus, hanya kalau pengguna tidak meminta reduced-motion. */
 @media (prefers-reduced-motion: no-preference) {
   .tpl-tungku .tk-menu {
-    animation: tk-fade 0.3s ease-out;
+    animation: tk-fade 0.35s ease-out;
   }
   .tpl-tungku .tk-menu-item {
-    animation: tk-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+    animation: tk-rise 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 100ms);
   }
+  /* Popup deskripsi: skala + fade. */
   .tpl-tungku .tk-dialog[open] {
-    animation: tk-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: tk-pop 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .tpl-tungku .tk-dialog[open]::backdrop {
-    animation: tk-fade 0.3s ease-out;
+    animation: tk-fade 0.4s ease-out;
+  }
+  /* Hero: foto membesar pelan 1.08 -> 1.0, nama brand muncul huruf per huruf. */
+  .tpl-tungku .tk-hero-zoom {
+    animation: tk-zoom 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .tpl-tungku .tk-letter {
+    animation: tk-letter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 300ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Wipe & parallax (framer-motion) dimatikan: foto langsung tampil diam. */
+  .tpl-tungku .tk-wipe {
+    clip-path: none !important;
+  }
+  .tpl-tungku .tk-wipe > *,
+  .tpl-tungku .tk-parallax {
+    transform: none !important;
+  }
+}
+@keyframes tk-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes tk-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes tk-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
   }
 }
 @keyframes tk-fade {

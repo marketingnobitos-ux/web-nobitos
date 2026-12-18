@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type Lenis from "lenis";
+import TkReveal from "@/components/templates/tungku/TkReveal";
 import { formatHarga } from "@/components/templates/tungku/shared";
 import { altText } from "@/lib/site";
 import { trackName } from "@/lib/track";
@@ -59,8 +60,8 @@ export default function FeaturedCards({ items, moreLabel, menuLabel }: Props) {
         onScroll={onScroll}
         className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((item) => (
-          <li key={item.id} className="w-[86%] shrink-0 snap-start md:w-auto">
+        {items.map((item, i) => (
+          <TkReveal as="li" key={item.id} delay={i * 0.15} className="w-[86%] shrink-0 snap-start md:w-auto">
             <button
               type="button"
               onClick={() => open(item)}
@@ -77,7 +78,7 @@ export default function FeaturedCards({ items, moreLabel, menuLabel }: Props) {
                   height={720}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07] group-focus-visible:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               )}
               <span className="absolute inset-x-0 bottom-0 flex h-14 items-center justify-center gap-2 bg-ink/55 text-[15px] text-white transition-colors group-hover:bg-brand/90">
@@ -85,7 +86,7 @@ export default function FeaturedCards({ items, moreLabel, menuLabel }: Props) {
               </span>
             </button>
             <h3 className="tk-display mt-6 text-center text-xl md:text-[22px]">{item.name}</h3>
-          </li>
+          </TkReveal>
         ))}
       </ul>
 

@@ -24,12 +24,25 @@ function HeaderLogo({ logoUrl, brandName }: { logoUrl: string | null; brandName:
 const BAR = `${WRAP} grid h-14 grid-cols-[44px_1fr_44px] items-center`;
 
 /**
- * Header tipis menempel, marun solid: ikon Instagram di kiri, logo kecil di tengah, hamburger di kanan.
+ * Header tipis: ikon Instagram di kiri, logo kecil di tengah, hamburger di kanan.
+ * Beranda: transparan (ikon marun) menumpang di atas hero, lalu berubah marun solid dengan transisi halus setelah
+ * di-scroll. Halaman lain: marun solid sejak awal.
  * Hamburger membuka menu layar penuh (Beranda, Cerita, Menu, Cabang). Escape / tombol tutup / pindah halaman menutupnya.
  */
 export default function TungkuHeader({ brandName, logoUrl, instagramUrl, tiktokUrl }: Props) {
   const pathname = usePathname().replace(/^\/preview\/[^/]+/, "") || "/";
   const [open, setOpen] = useState(false);
+  const home = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!home) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [home]);
+  const solid = !home || scrolled;
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -57,7 +70,12 @@ export default function TungkuHeader({ brandName, logoUrl, instagramUrl, tiktokU
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 bg-brand text-paper">
+    <header
+      data-solid={solid}
+      className={`${home ? "fixed inset-x-0" : "sticky"} top-0 z-40 transition-[background-color,color,box-shadow] duration-500 ease-out motion-reduce:transition-none ${
+        solid ? "bg-brand text-paper shadow-[0_1px_0_rgb(0_0_0/0.06)]" : "bg-transparent text-brand"
+      }`}
+    >
       <div className={BAR}>
         {instagramUrl ? (
           <a
