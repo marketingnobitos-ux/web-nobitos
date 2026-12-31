@@ -37,7 +37,7 @@ export const BOLU_STORY = {
   profile: {
     title: "Tentang Bolu Sunyaragi",
     subtitle: "Oleh-oleh lembut dari Cirebon",
-    body: "Bolu Sunyaragi adalah toko kue khas Cirebon yang dikenal lewat bolu gulungnya. Kami mengoven setiap loyang dengan sabar, memilih bahan dengan teliti, dan mengemasnya rapi supaya sampai di tangan kamu dalam keadaan terbaik.",
+    body: "Bolu Sunyaragi adalah toko kue dari Cirebon yang dikenal lewat bolu gulungnya. Kami mengoven setiap loyang dengan sabar, memilih bahan dengan teliti, dan mengemasnya rapi supaya sampai di tangan kamu dalam keadaan terbaik.",
   },
   history: {
     title: "Awal mulanya",
@@ -152,7 +152,7 @@ export const BOLU_BRANCHES = [
   },
   {
     name: "Kedawung",
-    address: "Jl. Raya Kedawung, Kemlakagede, Kec. Tengah Tani, Kabupaten Cirebon 45153",
+    address: "Jl. Raya Kedawung (samping Alfamart gapura Kemlaka), Kemlakagede, Kec. Tengah Tani, Kabupaten Cirebon 45153",
     mapsUrl: "https://maps.app.goo.gl/KPh4xqxv9QwB19Mb9",
     lat: -6.7089953,
     lng: 108.5264373,

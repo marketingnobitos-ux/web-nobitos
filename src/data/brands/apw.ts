@@ -77,8 +77,38 @@ export const APW_SUMBER = {
   lng: 108.4922366 as number | null,
 };
 
-/** Semua cabang APW, urut tampil (Kesambi, Sumber). */
-export const APW_BRANCHES = [APW_BRANCH, APW_SUMBER];
+/** Cabang Cipto 2 (Fakta Brand, 9 Des 2026): di dalam Aminoto Cipto. Beda dengan Kesambi (No.142) di jalan yang sama. */
+export const APW_CIPTO_2 = {
+  slug: "cipto-2",
+  name: "Cipto 2",
+  area: "Kesambi, Cirebon",
+  // Alamat, pin & koordinat sama dengan cabang Cipto di src/data/brands/aminoto.ts.
+  address: "Jl. DR. Cipto Mangunkusumo No.93 (depan Rabbani), Pekiringan, Kec. Kesambi, Kota Cirebon 45132",
+  openHours: "10.00 – 22.00 WIB, setiap hari",
+  hours: weeklyHours("10:00", "22:00"),
+  whatsapp: null as string | null,
+  mapsUrl: "https://www.google.com/maps/place/Pecel+Lele+Sambel+Dadak+Aminoto/data=!4m2!3m1!1s0x2e6ee3a563e85147:0xacc385845008a051" as string | null,
+  lat: -6.7222999 as number | null,
+  lng: 108.5508315 as number | null,
+};
+
+/** Cabang Ciledug (dikonfirmasi Fran 30 Des 2026): satu tempat dengan Aminoto Ciledug. */
+export const APW_CILEDUG = {
+  slug: "ciledug",
+  name: "Ciledug",
+  area: "Ciledug, Kab. Cirebon",
+  // Pin & koordinat sama dengan cabang Ciledug di src/data/brands/aminoto.ts.
+  address: "Dekat pintu tol Ciledug, Kec. Ciledug, Kabupaten Cirebon 45188",
+  openHours: "10.00 – 22.00 WIB, setiap hari",
+  hours: weeklyHours("10:00", "22:00"),
+  whatsapp: null as string | null,
+  mapsUrl: "https://maps.app.goo.gl/5w4LEtTEFnhvY5Jy6" as string | null,
+  lat: -6.8894375 as number | null,
+  lng: 108.7526875 as number | null,
+};
+
+/** Semua cabang APW, urut tampil. Cabang baru ditaruh di akhir supaya urutan cabang lama di DB tidak bentrok. */
+export const APW_BRANCHES = [APW_BRANCH, APW_SUMBER, APW_CIPTO_2, APW_CILEDUG];
 
 export const APW = {
   /** Teks tagline tercetak di menu resmi. */

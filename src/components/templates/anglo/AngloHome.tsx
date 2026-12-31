@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BuJokoNotice from "@/components/templates/anglo/BuJokoNotice";
 import PhotoArt from "@/components/templates/anglo/PhotoArt";
 import StickObserver from "@/components/templates/anglo/StickObserver";
 import { AngloStove, IcedTea, MenuIllustration, NoodleBowl, WokFlame } from "@/components/templates/anglo/illustrations";
@@ -192,13 +191,6 @@ export default async function AngloHome({ featured }: { featured: FeaturedItem[]
           </div>
         </section>
       )}
-
-      {/* 4. Strip Dapur Bu Joko — blok hijau */}
-      <section aria-label="Sayur Lodeh Bu Joko" className="ag-noise border-y-2 border-ink bg-daun py-12 md:py-14">
-        <div className={WRAP}>
-          <BuJokoNotice track={trackName("ig_bujoko")} />
-        </div>
-      </section>
 
       <StickObserver />
     </>

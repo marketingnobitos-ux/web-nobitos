@@ -77,7 +77,7 @@ export default async function PublicLayout({ children }: { children: React.React
     ...(editorial || anglo || dadak ? { "--paper": brand.colorSecondary } : {}),
     ...(tungku ? { "--paper": "#ffffff", "--cream": brand.colorSecondary } : {}),
   } as CSSProperties;
-  // Gerabah: status buka/tutup di header butuh jam tiap cabang (APW: Kesambi & Sumber). Jam belum lengkap tidak ditampilkan.
+  // Gerabah: status buka/tutup di header butuh jam tiap cabang (APW: 4 cabang). Jam belum lengkap tidak ditampilkan.
   const gerabahBranches = gerabah
     ? (await prisma.branch.findMany({ where: { brandId: brand.id }, orderBy: { order: "asc" }, select: { name: true, hours: true } })).filter((b) =>
         isCompleteWeek(b.hours),

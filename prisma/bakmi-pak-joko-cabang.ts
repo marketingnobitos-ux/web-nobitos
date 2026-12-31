@@ -2,7 +2,8 @@
 // supaya alamat, jam, WhatsApp & Maps bisa diubah dari Admin > Lokasi & Jam Buka.
 // Hanya mengisi bila brand belum punya cabang di DB; tidak menimpa data yang sudah diubah di Admin.
 // Dengan --samakan-jam: cabang yang sudah ada di DB (dicocokkan lewat nama) diberi jam buka dari kode
-// (teks jam + jam per hari). Alamat, WhatsApp & Maps tidak diubah. Dipakai 25 Nov 2026: Kartini tutup 23.30.
+// (teks jam + jam per hari). Alamat, WhatsApp & Maps tidak diubah. Dipakai 25 Nov 2026 (Kartini 23.30),
+// lalu dikoreksi jadi 23.00 lewat prisma/koreksi-fakta.ts (Fran 8 Des 2026).
 //   npm run bakmi-pak-joko:cabang                 (DB lokal)
 //   npm run bakmi-pak-joko:cabang -- --izinkan-vps (VPS, setelah backup DB)
 //   npm run bakmi-pak-joko:cabang -- --samakan-jam [--izinkan-vps]

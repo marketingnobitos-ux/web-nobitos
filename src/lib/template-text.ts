@@ -47,13 +47,6 @@ export const TEMPLATE_TEXT_FIELDS: Partial<Record<BrandTemplate, TextGroup[]>> =
         ...n(4, (i) => [{ path: `story.paragraphs.${i}`, label: `Paragraf ${i + 1}`, kind: "long" as const }]),
       ],
     },
-    {
-      title: "Info Dapur Bu Joko",
-      fields: [
-        { path: "buJoko.title", label: "Judul" },
-        { path: "buJoko.body", label: "Isi", kind: "long" },
-      ],
-    },
   ],
   DADAK: [
     {
@@ -64,9 +57,9 @@ export const TEMPLATE_TEXT_FIELDS: Partial<Record<BrandTemplate, TextGroup[]>> =
         { path: "intro.title", label: "Pembuka — judul" },
         { path: "intro.body", label: "Pembuka — isi", kind: "long" },
         { path: "featured.title", label: "Menu andalan — judul" },
-        { path: "bakar.title", label: "Bisa dibakar — judul" },
-        { path: "bakar.price", label: "Bisa dibakar — harga tambahan" },
-        { path: "bakar.body", label: "Bisa dibakar — isi", kind: "long" },
+        { path: "lauk.title", label: "Lauk goreng — judul" },
+        { path: "lauk.badge", label: "Lauk goreng — label kecil" },
+        { path: "lauk.body", label: "Lauk goreng — isi", kind: "long" },
         { path: "branches.title", label: "Cabang — judul" },
         { path: "branches.lead", label: "Cabang — isi", kind: "long" },
       ],
@@ -106,6 +99,8 @@ export const TEMPLATE_TEXT_FIELDS: Partial<Record<BrandTemplate, TextGroup[]>> =
         // Jam buka tidak di sini: dibaca dari jam 7 hari tiap cabang (Admin > Lokasi & Jam Buka).
         { path: "branchInfo.Kesambi.landmark", label: "Patokan lokasi cabang Kesambi" },
         { path: "branchInfo.Sumber.landmark", label: "Patokan lokasi cabang Sumber" },
+        { path: "branchInfo.Cipto 2.landmark", label: "Patokan lokasi cabang Cipto 2" },
+        { path: "branchInfo.Ciledug.landmark", label: "Patokan lokasi cabang Ciledug" },
       ],
     },
     {

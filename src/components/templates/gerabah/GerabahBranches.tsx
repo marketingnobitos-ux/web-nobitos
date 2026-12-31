@@ -17,7 +17,7 @@ type Props = {
 };
 
 /**
- * Halaman Cabang Gerabah (APW: Kesambi & Sumber): per cabang kartu alamat & kontak, cincin & tabel jam, foto.
+ * Halaman Cabang Gerabah (APW: 4 cabang): per cabang kartu alamat & kontak, cincin & tabel jam, foto.
  * Cabang dengan foto tampak depan (GR.branchInfo) memakainya; cabang lain memakai foto sajian.
  */
 export default async function GerabahBranches({ brandName, branches, instagramUrl, tiktokUrl }: Props) {

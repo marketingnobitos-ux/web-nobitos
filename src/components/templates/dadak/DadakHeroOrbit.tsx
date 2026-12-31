@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * Hero Beranda Dadak: kata "SAMBEL / DADAK" raksasa di belakang, piring lele bakar (dilihat dari atas) berputar di
+ * Hero Beranda Dadak: kata "SAMBEL / DADAK" raksasa di belakang, piring lele goreng (dilihat dari atas) berputar di
  * tengah dengan teks melingkar, tiga piring kecil mengambang di sekitarnya. Saat digulir, kata-kata menjauh dan
  * piring membesar (progres gulir dari DadakScrollFx, variabel --p). Semua gerak berhenti untuk
  * pengguna yang memilih kurangi gerakan.

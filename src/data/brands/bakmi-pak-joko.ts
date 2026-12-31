@@ -18,13 +18,11 @@ export type AngloBranch = {
   /** Tampilan nomor; link wa.me dibentuk dari nomor ini. */
   whatsapp: string;
   mapsUrl: string;
-  /** Tampilkan notice Dapur Bu Joko di kartu cabang ini. */
-  showBuJoko?: boolean;
 };
 
 export const BAKMI_PAK_JOKO = {
   instagram: { handle: "@bakmi.pakjoko", url: "https://www.instagram.com/bakmi.pakjoko" },
-  hashtag: "#bakmijowomasjoko",
+  hashtag: "#bakmijowopakjoko",
 
   // 4.1 Hero (Beranda)
   hero: {
@@ -35,8 +33,8 @@ export const BAKMI_PAK_JOKO = {
       "Satu wajan, satu porsi, di atas anglo arang. Aroma *smoky*-nya sudah tercium sebelum bakmi sampai di meja.",
     ctaMenu: "Lihat Menu",
     ctaLocation: "Cari Lokasi",
-    // Fran 25 Nov 2026: Kartini 16.00–23.30, Ciperna tetap 16.00–23.00; libur beda per cabang.
-    hours: "Kartini 16.00 – 23.30, libur Rabu · Ciperna 16.00 – 23.00, libur Senin",
+    // Fran 8 Des 2026: Kartini tutup 23.00 (bukan 23.30); libur beda per cabang.
+    hours: "Kartini 16.00 – 23.00, libur Rabu · Ciperna 16.00 – 23.00, libur Senin",
     /** Label stiker di kolase hero (brief 6.2). */
     stickers: ["Dimasak di atas anglo", "Buka mulai 16.00"],
   },
@@ -92,14 +90,13 @@ export const BAKMI_PAK_JOKO = {
       slug: "kartini",
       name: "Kartini",
       address: "Jl. Kartini, belakang Masjid At-Taqwa, Kebonbaru, Kejaksan, Kota Cirebon",
-      // Fran 25 Nov 2026: tutup 23.30 (sebelumnya 23.00).
-      hours: "16.00 – 23.30, Rabu libur",
-      openingHours: weeklyHours("16:00", "23:30", [DAY.RABU]),
+      // Fran 8 Des 2026: tutup 23.00 (sempat ditulis 23.30), sama dengan Google Maps.
+      hours: "16.00 – 23.00, Rabu libur",
+      openingHours: weeklyHours("16:00", "23:00", [DAY.RABU]),
       lat: -6.7096251,
       lng: 108.558381,
       whatsapp: "0851-9602-8889",
       mapsUrl: "https://maps.app.goo.gl/GGHteoTdiRDwydY57",
-      showBuJoko: true,
     },
     {
       slug: "ciperna",
@@ -115,13 +112,4 @@ export const BAKMI_PAK_JOKO = {
       mapsUrl: "https://maps.app.goo.gl/rMm8BdsMNKPqSgUY9",
     },
   ] satisfies AngloBranch[],
-
-  // 4.6 Notice Dapur Bu Joko (Beranda & kartu Cabang Kartini)
-  buJoko: {
-    // Dikonfirmasi Fran 22 Okt 2026: nama brand Sayur Lodeh Bu Joko, satu lokasi dengan Kartini, mulai 7 ribuan, buka 06.00–12.00.
-    title: "Pagi di tempat yang sama: Sayur Lodeh Bu Joko.",
-    body: "Sebelum bakmi buka sore, pagi harinya ada sarapan rumahan: nasi sayur lodeh, sayur asem, sayur sabrang, dan lauk pilihan. Mulai 7 ribuan, buka 06.00–12.00. Websitenya menyusul.",
-    cta: "Instagram @sayurlodeh.bujoko",
-    url: "https://www.instagram.com/sayurlodeh.bujoko",
-  },
 };

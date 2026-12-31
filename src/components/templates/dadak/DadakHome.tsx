@@ -20,12 +20,12 @@ type Props = { brandName: string; featured: DadakFeatured[]; branches: DadakBran
 
 /**
  * Beranda Dadak (referensi Fran "kado"): hero piring berputar, sambutan dua kolom, strip foto berjalan, zoom ke cobek
- * sambal, menu andalan di hijau tua, panel catering + "bisa dibakar", cabang, rating Google di atas foto, penutup.
+ * sambal, menu andalan di hijau tua, panel catering + lauk goreng, cabang, rating Google di atas foto, penutup.
  * Foto produk dari Drive Fran (25 Nov 2026).
  */
 export default async function DadakHome({ brandName, featured, branches }: Props) {
   const AMINOTO = await dadakText();
-  const { hero, intro, catering, bakar, ratings } = AMINOTO;
+  const { hero, intro, catering, lauk, ratings } = AMINOTO;
 
   return (
     <>
@@ -97,8 +97,8 @@ export default async function DadakHome({ brandName, featured, branches }: Props
         </section>
       )}
 
-      {/* 5. Catering + bisa dibakar */}
-      <section aria-label="Catering dan menu bakar" className="grid md:grid-cols-2">
+      {/* 5. Catering + lauk goreng */}
+      <section aria-label="Catering dan lauk goreng" className="grid md:grid-cols-2">
         <div className="dk-wash-lime flex flex-col items-center justify-center px-6 py-20 text-center md:py-24">
           <h2 className="dk-display max-w-[13ch] text-[clamp(36px,4.2vw,56px)]">{catering.title}</h2>
           <Img image={AMINOTO_IMAGES.catering} sizes="160px" className="mt-8 aspect-[3/4] w-40 -rotate-3 shadow-[12px_12px_0_var(--dk-deep)] transition-transform duration-300 hover:rotate-0" />
@@ -108,19 +108,19 @@ export default async function DadakHome({ brandName, featured, branches }: Props
           </a>
         </div>
         <div className={`relative isolate flex min-h-[520px] items-end ${DEEP}`}>
-          <Img image={AMINOTO_IMAGES.panelBara} sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0 -z-20 h-full w-full" />
+          <Img image={AMINOTO_IMAGES.panelLauk} sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0 -z-20 h-full w-full" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_34_25/0.2)_0%,rgb(10_34_25/0.92)_78%)]" />
           <div className="p-6 sm:p-10">
-            <p className="dk-caps text-[13px] font-medium text-accent">{bakar.label}</p>
-            <h2 className="dk-display mt-3 text-[clamp(44px,5vw,68px)]">{bakar.title}</h2>
-            <p className="dk-caps mt-2 text-[15px] font-medium">{bakar.sub}</p>
+            <p className="dk-caps text-[13px] font-medium text-accent">{lauk.label}</p>
+            <h2 className="dk-display mt-3 text-[clamp(44px,5vw,68px)]">{lauk.title}</h2>
+            <p className="dk-caps mt-2 text-[15px] font-medium">{lauk.sub}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="dk-btn dk-btn-cream pointer-events-none">{bakar.price}</span>
+              <span className="dk-btn dk-btn-cream pointer-events-none">{lauk.badge}</span>
               <Btn href="/menu" track={trackName("menu")} variant="lime">
-                {bakar.cta}
+                {lauk.cta}
               </Btn>
             </div>
-            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-white/75">{bakar.body}</p>
+            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-white/75">{lauk.body}</p>
           </div>
         </div>
       </section>

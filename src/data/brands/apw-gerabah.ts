@@ -121,8 +121,8 @@ export const GR_SLIDES: { title: string[]; body: string }[] = [
     body: "Seporsi ayam panggang, nasi hangat di atas daun pisang, sambal, dan lalapan. Sederhana, tapi bikin balik lagi.",
   },
   {
-    title: ["Dua cabang,", "siang sampai", "malam"],
-    body: "Sumber buka 10.00–22.00 setiap hari, Kesambi 17.00–00.00 (Kamis libur). Datang sendiri, bareng teman, atau sekeluarga.",
+    title: ["Empat cabang,", "siang sampai", "malam"],
+    body: "Sumber, Cipto 2, dan Ciledug buka 10.00–22.00 setiap hari, Kesambi 17.00–00.00 (Kamis libur). Datang sendiri, bareng teman, atau sekeluarga.",
   },
 ];
 
@@ -134,7 +134,7 @@ export const GR = {
   /** Sejak grand opening (caption TikTok resmi 13 & 14 Juni 2026). */
   since: "Buka sejak 14 Juni 2026",
   /** Wilayah semua cabang, untuk label singkat. */
-  area: "Kesambi & Sumber, Cirebon",
+  area: "4 cabang di Cirebon",
   /**
    * Info tambahan per cabang, dicocokkan dengan nama cabang di DB. Jam buka tidak ditulis di sini: dibaca dari tabel
    * BranchHours (Admin > Lokasi & Jam Buka). `photo` = foto tampak depan; cabang tanpa foto memakai foto sajian.
@@ -144,6 +144,9 @@ export const GR = {
     Kesambi: { landmark: "Depan Klinik Jagoan Khitan", photo: "depan" },
     // Dari Fran (17 Nov 2026): pin Maps sama dengan Pecel Lele Sambel Dadak Aminoto Sumber.
     Sumber: { landmark: "Satu tempat dengan Pecel Lele Sambel Dadak Aminoto Sumber", photo: null },
+    // Fakta Brand 9 & 30 Des 2026: menempati cabang Aminoto Cipto dan Aminoto Ciledug.
+    "Cipto 2": { landmark: "Depan Rabbani, di dalam Pecel Lele Sambel Dadak Aminoto Cipto", photo: null },
+    Ciledug: { landmark: "Satu tempat dengan Pecel Lele Sambel Dadak Aminoto Ciledug", photo: null },
   } as Record<string, { landmark: string; photo: GerabahPhotoKey | null }>,
 
   home: {
@@ -191,7 +194,7 @@ export const GR = {
 
   story: {
     title: ["Cerita", "dari tungku"],
-    lead: "Ayam Panggang Wicaksono buka di Kesambi, Cirebon, sejak 14 Juni 2026, dan kini juga di Sumber. Dapur kami berpusat di deretan tungku gerabah.",
+    lead: "Ayam Panggang Wicaksono buka di Kesambi, Cirebon, sejak 14 Juni 2026, dan kini juga di Sumber, Cipto 2, dan Ciledug. Dapur kami berpusat di deretan tungku gerabah.",
     chapters: [
       {
         kicker: "Tungku",
@@ -218,14 +221,14 @@ export const GR = {
         body: "Ayam negeri atau ayam kampung, bagian dada atau paha. Mau selain ayam? Ada bebek panggang dan ikan gurame panggang. Lengkapi dengan sate usus, sate kulit, ati ampela, tempe, tahu, kol goreng, pete, atau krupuk.",
       },
       { title: "Buat semua umur", body: "Datang bareng anak? Ada menu anak yang tidak pedas, tanpa bumbu panggang." },
-      { title: "Dua cabang", body: "Kesambi buka 17.00–00.00 WIB, Kamis libur. Sumber buka 10.00–22.00 WIB setiap hari, satu tempat dengan Pecel Lele Aminoto Sumber." },
+      { title: "Empat cabang", body: "Kesambi buka 17.00–00.00 WIB, Kamis libur. Sumber, Cipto 2, dan Ciledug buka 10.00–22.00 WIB setiap hari, satu tempat dengan Pecel Lele Aminoto." },
     ],
     // TODO: konfirmasi Fran — asal-usul (siapa Wicaksono; logo tertulis "Sejak 2024"). Sengaja belum ditulis.
   },
 
   branches: {
-    title: ["Dua", "cabang"],
-    lead: "Kesambi di Jl. DR. Cipto Mangunkusumo, Kota Cirebon, dan Sumber di Jl. Pangeran Cakrabuana, satu tempat dengan Pecel Lele Aminoto Sumber.",
+    title: ["Empat", "cabang"],
+    lead: "Kesambi dan Cipto 2 sama-sama di Jl. DR. Cipto Mangunkusumo: Kesambi di No.142, Cipto 2 di No.93 depan Rabbani. Sumber di Jl. Pangeran Cakrabuana, Ciledug di dekat pintu tol.",
     follow: "Kabar terbaru di media sosial",
   },
 

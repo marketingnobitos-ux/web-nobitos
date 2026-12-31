@@ -3,7 +3,7 @@
 //
 // BERBEDA dengan seed Pak Joko: seed ini MENIMPA data brand `apw` (data contoh dari prisma/seed.ts diganti data asli).
 // - Kolom brand ditimpa; menu, konten halaman, promo & galeri contoh dihapus lalu menu resmi dibuat ulang.
-// - Cabang selain Kesambi & Sumber (Cipto contoh) dihapus; keduanya diisi dari APW_BRANCHES.
+// - Cabang yang tidak ada di APW_BRANCHES (mis. "Cipto" contoh) dihapus; sisanya diisi dari APW_BRANCHES.
 // - Hanya menyentuh baris milik brand `apw`. Domain & data analitik tidak diubah.
 // Jadi isian Admin untuk brand ini ikut tertimpa: setelah live, ubah data lewat Admin atau perbarui file ini dulu.
 //   npm run apw:seed   (prisma/seed-apw.ts)

@@ -5,9 +5,6 @@ import { BAKMI_PAK_JOKO, type AngloBranch } from "@/data/brands/bakmi-pak-joko";
 import { slugify } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 
-/** Cabang yang kartunya diberi strip Dapur Bu Joko (satu lokasi). */
-const BU_JOKO_BRANCH = "kartini";
-
 export const getAngloBranches = cache(async (brandId: string): Promise<AngloBranch[]> => {
   const rows = await prisma.branch.findMany({
     where: { brandId },
@@ -16,9 +13,8 @@ export const getAngloBranches = cache(async (brandId: string): Promise<AngloBran
   });
   if (!rows.length) return BAKMI_PAK_JOKO.branches;
   return rows.map((b) => {
-    const slug = slugify(b.name);
     return {
-      slug,
+      slug: slugify(b.name),
       name: b.name,
       address: b.address,
       hours: b.openHours ?? undefined,
@@ -27,7 +23,6 @@ export const getAngloBranches = cache(async (brandId: string): Promise<AngloBran
       lng: b.lng ?? undefined,
       whatsapp: b.whatsapp ?? "",
       mapsUrl: b.mapsUrl ?? "",
-      showBuJoko: slug === BU_JOKO_BRANCH,
     };
   });
 });

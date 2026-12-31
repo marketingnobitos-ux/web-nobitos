@@ -26,7 +26,7 @@ export const AMINOTO_BRAND = {
   faviconUrl: "/brands/aminoto/favicon.png",
   instagramUrl: "https://www.instagram.com/pecellele.aminoto/",
   tiktokUrl: "https://www.tiktok.com/@pecellele.aminoto",
-  servesCuisine: ["Pecel Lele", "Ikan Bakar"],
+  servesCuisine: ["Pecel Lele", "Ayam Goreng"],
 };
 
 type MenuCategoryData = {
@@ -34,11 +34,10 @@ type MenuCategoryData = {
   items: { name: string; price: number; portion?: string; description?: string; imageUrl?: string; featured?: boolean }[];
 };
 
-const BAKAR = "Bisa dibakar +Rp2.000";
-
 /**
  * Menu resmi cabang Cipto (kiriman Fran, 22 Okt 2026). Kategori dipecah dari "Makanan" supaya mudah dibaca;
  * nama & harga persis seperti daftar menu. Deskripsi hanya untuk menu andalan.
+ * Semua lauk hanya digoreng, tidak ada menu bakar (Fran 21 Des 2026).
  */
 export const AMINOTO_MENU: MenuCategoryData[] = [
   {
@@ -54,15 +53,15 @@ export const AMINOTO_MENU: MenuCategoryData[] = [
       {
         name: "Ayam Negri",
         price: 23000,
-        portion: `per porsi · ${BAKAR}`,
+        portion: "per porsi",
         featured: true,
         imageUrl: "/brands/aminoto/foto/kartu-ayam.webp",
-        description: "Ayam per porsi, digoreng atau dibakar di atas bara, lengkap dengan sambal dadak.",
+        description: "Ayam goreng per porsi, lengkap dengan sambal dadak.",
       },
-      { name: "Ayam Kampung", price: 30000, portion: `per porsi · ${BAKAR}` },
-      { name: "Bebek", price: 33000, portion: `per porsi · ${BAKAR}` },
-      { name: "Nila", price: 25000, portion: BAKAR },
-      { name: "Gurame", price: 35000, portion: BAKAR },
+      { name: "Ayam Kampung", price: 30000, portion: "per porsi" },
+      { name: "Bebek", price: 33000, portion: "per porsi" },
+      { name: "Nila", price: 25000 },
+      { name: "Gurame", price: 35000 },
     ],
   },
   {

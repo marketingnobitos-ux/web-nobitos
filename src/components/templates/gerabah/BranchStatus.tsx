@@ -1,5 +1,5 @@
 "use client";
-// Status "buka / tutup" beberapa cabang sekaligus (APW punya Kesambi & Sumber dengan jam berbeda).
+// Status "buka / tutup" beberapa cabang sekaligus (jam cabang APW berbeda-beda).
 // Sama seperti OpenBadge: dihitung di browser (WIB), diperbarui tiap menit, tidak dirender sebelum terpasang.
 import { useEffect, useState } from "react";
 import { openStatus, type DayHours } from "@/lib/hours";
