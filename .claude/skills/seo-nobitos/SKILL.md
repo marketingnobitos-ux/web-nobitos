@@ -18,7 +18,7 @@ file ini memberi konteks proyek supaya hasilnya tepat dan aman.
 | Ayam Panggang Wicaksono (APW) | ayampanggangwicaksono.web.id | GERABAH | 2 cabang: Kesambi, Sumber. Cipto = data contoh, jangan dipakai |
 | Ayam Goreng Kari Pedas Pak Joko | ayamgorengkaripakjoko.web.id | KARI | 1 outlet: Kartini (satu tempat dengan Bakmi). Tayang 31 Des 2026 |
 
-- `nobitos.web.id` = Admin (robots `Disallow: /`), bukan situs publik. Sayur Lodeh Bu Joko ditunda.
+- `nobitos.web.id` = Admin (robots `Disallow: /`), bukan situs publik.
 - Halaman per domain: `/`, `/menu`, `/cabang`, `/cerita` (+ `/galeri` Bolu). Bisnis lokal (rumah makan, Cirebon).
 
 ## Di mana kode SEO

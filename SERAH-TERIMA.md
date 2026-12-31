@@ -12,7 +12,6 @@
 | Bolu Sunyaragi | https://bolusunyaragi.web.id | **Live, lengkap** (5 foto cerita di Beranda masih foto contoh) |
 | Bakmi Jowo Anglo Pak Joko | https://bakmijowopakjoko.web.id | **Live, lengkap** |
 | Ayam Panggang Wicaksono (APW) | https://ayampanggangwicaksono.web.id | **Live**, belum ada tombol WhatsApp (pin Maps sudah resmi) |
-| Sayur Lodeh Bu Joko | belum ada | **Ditahan** sejak 23 Okt sampai operasional siap |
 | Admin | https://nobitos.web.id | **Live, lengkap** |
 
 Skor PageSpeed HP (23 Okt, median 3 run, target ≥ 85): Pak Joko 95 · Bolu 94 · Aminoto 93 · APW 91. Aksesibilitas 96–100, SEO 100 di semua.
@@ -23,7 +22,7 @@ Skor PageSpeed HP (23 Okt, median 3 run, target ≥ 85): Pak Joko 95 · Bolu 94 
 
 **Bolu Sunyaragi** — template EDITORIAL (desain lama dipertahankan). Beranda dengan video proses, Menu (5 kategori), Galeri, Cerita, Cabang (Kartini 08.00–21.00, Kedawung 08.00–20.00, Stasiun Kejaksan 06.00–21.00, setiap hari; 1 nomor WA pusat). Alamat dari pin Google Maps resmi.
 
-**Pak Joko** — template ANGLO (ilustrasi garis, tanpa foto sesuai keputusan Fran). Beranda, Menu (21 menu, 3 kategori), Cerita (asal Temanggung), Cabang (Kartini 16.00–23.00 Rabu libur, Ciperna 16.00–23.00 Senin libur). Info pagi "Sayur Lodeh Bu Joko" di kartu Kartini.
+**Pak Joko** — template ANGLO (ilustrasi garis, tanpa foto sesuai keputusan Fran). Beranda, Menu (21 menu, 3 kategori), Cerita (asal Temanggung), Cabang (Kartini 16.00–23.00 Rabu libur, Ciperna 16.00–23.00 Senin libur).
 
 **APW** — template GERABAH. Beranda, Menu (20 menu, 3 kategori), Cerita (buka sejak 14 Juni 2026, dari caption TikTok resmi), Cabang (hanya Kesambi, 16.00–00.00, Kamis libur). 15 foto dari video TikTok resmi.
 
@@ -70,12 +69,6 @@ Skor PageSpeed HP (23 Okt, median 3 run, target ≥ 85): Pak Joko 95 · Bolu 94 
 - Alamat Ciledug: nama jalan/nomor (sekarang "Dekat pintu tol Ciledug").
 - Jam pesan online di web delivery `deliveryaminoto.my.id` disamakan (proyek terpisah).
 
-**Sayur Lodeh Bu Joko** (setelah operasional siap, detail di `BRIEF-Bu-Joko.md` bagian 8)
-- Nama di web & domain ("Sayur Lodeh Bu Joko" atau "Dapur Bu Joko").
-- Jam buka final & hari libur; harga lengkap (foto kartu menu).
-- Nomor WA & pin Maps (ikut Bakmi Kartini atau sendiri), patokan alamat, logo, cerita Bu Joko.
-- Referensi desain (nuansa pagi, rumahan).
-
 **Admin**
 - Coba dari HP: tombol Preview di brand Draft (ada banner "Mode preview"), buka Performa SEO.
 
@@ -84,6 +77,6 @@ Skor PageSpeed HP (23 Okt, median 3 run, target ≥ 85): Pak Joko 95 · Bolu 94 
 - Update situs live: lihat `README.md`. `package-lock.json` di VPS berubah lokal (npm 10 di VPS menghapus kolom `libc`, hanya metadata, aman). Kalau `git pull` menolak karena file itu, jalankan `git checkout -- package-lock.json` dulu.
 - VPS di-reboot 24 Okt 2026 05.56 WIB (paket `libc6` & `apparmor`), semua layanan menyala otomatis. Reboot berikutnya: backup dulu (`/home/ubuntu/reboot-terjadwal.sh`), di luar jam buka.
 - Pulihkan DB: `pg_restore --clean --if-exists -d "<DATABASE_URL tanpa ?schema=>" ~/backups/web-nobitos-f7-3-20261023-1643.dump`.
-- DB VPS masih menyimpan brand contoh `bu-joko` (tidak tayang). Brand Bu Joko asli nanti pakai slug baru. Brand contoh `bakmi-jowo` ("Mas Joko") dihapus 23 Okt 2026 atas izin Fran (backup `~/backups/web-nobitos-pre-hapus-bakmi-jowo-20261023-2051.dump`).
+- Brand contoh `bakmi-jowo` ("Mas Joko") dihapus 23 Okt 2026 atas izin Fran (backup `~/backups/web-nobitos-pre-hapus-bakmi-jowo-20261023-2051.dump`).
 - Ganti foto di `public/brands/aminoto|apw` → jalankan `npm run images:variants`.
 - Rincian audit: `AUDIT-F7.2.md` (checklist Standar Kuliner), `ROADMAP.md` (riwayat semua task).

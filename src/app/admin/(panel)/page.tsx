@@ -329,7 +329,7 @@ function SmallStat({ label, value }: { label: string; value: string }) {
   );
 }
 
-const CONTACT = ["wa", "maps", "tel", "ig", "tiktok", "threads", "ig_bujoko", "sosmed"];
+const CONTACT = ["wa", "maps", "tel", "ig", "tiktok", "threads", "sosmed"];
 
 const KIND_LABEL: Record<string, string> = {
   wa: "WhatsApp",
@@ -339,7 +339,6 @@ const KIND_LABEL: Record<string, string> = {
   tiktok: "TikTok",
   threads: "Threads",
   sosmed: "Sosial media lain",
-  ig_bujoko: "Instagram Bu Joko",
   menu: "Lihat menu",
   cabang: "Lihat cabang",
   cerita: "Lihat cerita",

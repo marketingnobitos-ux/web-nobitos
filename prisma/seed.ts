@@ -200,38 +200,6 @@ const brands: SeedBrand[] = [
     promo: { title: "Paket keluarga lebih hemat", description: "Ayam panggang utuh + 4 nasi + 4 es teh, harga spesial." },
     gallery: [],
   },
-  {
-    slug: "bu-joko",
-    name: "Warung Bu Joko",
-    tagline: "Masakan rumahan, rasanya kayak masakan ibu.",
-    colorPrimary: "#1d4ed8",
-    colorSecondary: "#eff6ff",
-    branches: [{ name: "Jl. Kartini", address: "Jl. Kartini, Cirebon", openHours: "07.00 - 20.00 setiap hari" }],
-    menu: [
-      {
-        name: "Makanan",
-        items: [
-          { name: "Nasi Rames", price: 15000, portion: "1 porsi", description: "Pilih lauk sendiri dari etalase, sayurnya ganti tiap hari.", featured: true },
-          { name: "Sayur Lodeh", price: 8000, portion: "1 mangkuk", description: "Santennya gurih, labu siamnya lembut.", featured: true },
-          { name: "Tempe Mendoan", price: 2000, portion: "1 pcs", description: "Tipis, lebar, digoreng setengah mateng. Wajib cocol kecap.", featured: true },
-        ],
-      },
-      {
-        name: "Minuman",
-        items: [{ name: "Es Teh Manis", price: 4000, portion: "1 gelas", description: "Seger, manisnya pas." }],
-      },
-    ],
-    story: {
-      profile: "Masak dari subuh, buka dari pagi. Menunya ganti-ganti, rasanya tetep kayak di rumah.",
-      history: "Bu Joko masak buat tetangga, lama-lama tetangganya ngajak orang sekampung.",
-      values: ["Masak tiap subuh", "Bumbu rumahan", "Harga tetangga", "Lauk ganti tiap hari"],
-      atmosphere: "Etalase kaca penuh lauk, meja panjang, ngobrol sama siapa aja.",
-      process: ["Dimasak subuh.", "Ditata di etalase.", "Tinggal pilih."],
-      processBody: "Semua lauk dimasak pagi itu juga. Datang agak pagi biar kebagian yang lengkap.",
-    },
-    promo: { title: "Sarapan hemat", description: "Nasi rames + teh anget sebelum jam 9 pagi, harga lebih murah." },
-    gallery: [],
-  },
 ];
 
 function pageSections(b: SeedBrand): { pageKey: string; sectionKey: string; data: Prisma.InputJsonValue }[] {

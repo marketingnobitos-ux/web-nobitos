@@ -11,7 +11,6 @@ export type TrackKind =
   | "tiktok"
   | "threads"
   | "sosmed"
-  | "ig_bujoko"
   | "menu"
   | "cabang"
   | "galeri"
@@ -69,7 +68,9 @@ const EXACT: Record<string, string> = {
   "picker-hasil": trackName("picker_result"),
   "footer-instagram": trackName("ig"),
   "footer-tiktok": trackName("tiktok"),
-  "ig-bujoko-beranda": trackName("ig_bujoko"),
+  // Tautan IG brand tetangga yang sudah tutup: klik lama dihitung sebagai sosial media lain.
+  "ig-bujoko-beranda": trackName("sosmed"),
+  ig_bujoko_click: trackName("sosmed"),
 };
 
 const PATTERNS: [RegExp, (m: RegExpMatchArray) => [TrackKind, string]][] = [
@@ -81,7 +82,7 @@ const PATTERNS: [RegExp, (m: RegExpMatchArray) => [TrackKind, string]][] = [
   [/^ed-maps-(.+)$/, (m) => ["maps", m[1]]],
   // Beranda BOLD: maps-<c>, wa-<c>
   [/^(maps|wa)-(.+)$/, (m) => [m[1] as TrackKind, m[2]]],
-  [/^ig-bujoko-cabang-(.+)$/, (m) => ["ig_bujoko", m[1]]],
+  [/^ig-bujoko-cabang-(.+)$/, (m) => ["sosmed", m[1]]],
   [/^cabang-(.+)$/, (m) => ["cabang", m[1]]],
   [/^menu-andalan-(.+)$/, (m) => ["menu_item", m[1]]],
   [/^promo-(.+)$/, (m) => ["promo", m[1]]],
@@ -94,8 +95,8 @@ const PATTERNS: [RegExp, (m: RegExpMatchArray) => [TrackKind, string]][] = [
  * Nama yang sudah baru atau tidak dikenal dikembalikan apa adanya.
  */
 export function normalizeTarget(target: string, branchSlugById?: Map<string, string>): string {
-  if (NEW_FORMAT.test(target)) return target;
   if (EXACT[target]) return EXACT[target];
+  if (NEW_FORMAT.test(target)) return target;
   const social = target.match(/^footer-sosmed-(.+)$/);
   if (social) return socialTrack(social[1]);
   for (const [re, to] of PATTERNS) {

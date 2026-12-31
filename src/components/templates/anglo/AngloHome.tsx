@@ -50,7 +50,7 @@ function Cutout({
   );
 }
 
-/** Beranda Anglo (brief 6.3): hero kolase, "Kenapa Anglo", papan Menu Andalan, strip Dapur Bu Joko. */
+/** Beranda Anglo (brief 6.3): hero kolase, "Kenapa Anglo", papan Menu Andalan. */
 export default async function AngloHome({ featured }: { featured: FeaturedItem[] }) {
   const BAKMI_PAK_JOKO = await angloText();
   const { hero, whyAnglo, featured: featuredCopy, ui } = BAKMI_PAK_JOKO;

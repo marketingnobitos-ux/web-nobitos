@@ -342,7 +342,6 @@ Isi saat setup pertama:
 | Bolu Sunyaragi | Kartini, Pabrik |
 | Bakmi Jowo Anglo Mas Joko | Kartini, Ciperna |
 | Ayam Panggang Wicaksono (APW) | Cipto, Kesambi |
-| Warung Bu Joko | Jl. Kartini |
 
 ---
 

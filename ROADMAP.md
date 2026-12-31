@@ -16,7 +16,7 @@
 
 1. Kerjakan **satu task per sesi**, urut sesuai ID. Jangan loncat fase kecuali Fran minta.
 2. Sebelum mulai, baca task + dokumen acuannya. Kalau ada yang ambigu atau butuh keputusan Fran (ditandai 🙋), **berhenti dan tanya**.
-3. Setiap brand punya **template sendiri**. Saat ini: DADAK (Aminoto), EDITORIAL (Bolu), ANGLO (Pak Joko), GERABAH (APW); TUNGKU (draf APW lama) & BOLD tidak dipakai brand mana pun. Bu Joko dapat template baru. Jangan ubah template/brand lain saat mengerjakan satu brand.
+3. Setiap brand punya **template sendiri**. Saat ini: DADAK (Aminoto), EDITORIAL (Bolu), ANGLO (Pak Joko), GERABAH (APW); TUNGKU (draf APW lama) & BOLD tidak dipakai brand mana pun. Jangan ubah template/brand lain saat mengerjakan satu brand.
 4. **Admin sudah lengkap** (lihat Ringkasan). Jangan hapus modul Admin yang ada; tambah fitur hanya jika tercantum di task.
 5. Selesai task: centang `[x]`, tulis tanggal + hash commit di baris task, commit. **Jangan push** tanpa izin Fran.
 6. Data brand ke DB VPS **selalu lewat seed khusus per brand** (upsert, idempoten, tidak menyentuh brand lain). Jangan jalankan `prisma db seed` penuh di VPS.
@@ -34,7 +34,6 @@
 | 3 | Bolu Sunyaragi | bolusunyaragi.web.id | EDITORIAL | **Live, selesai** 22 Okt (SEO, alamat lengkap, Lighthouse) | F5 ✓ |
 | 4 | Bakmi Jowo Anglo Pak Joko | bakmijowopakjoko.web.id | ANGLO | **Live, selesai** 22 Okt (F1.2 foto dibatalkan, tetap ilustrasi) | F1 ✓ |
 | 5 | Ayam Panggang Wicaksono | ayampanggangwicaksono.web.id | GERABAH | **Live** 22 Okt (template baru referensi Daily Dishes Lab, foto TikTok resmi, menu 20 item, hanya cabang Kesambi). F2.7 (platform) **live 23 Okt** (deploy `3d215c3`); draf TUNGKU yang belum di-commit menunggu keputusan Fran | F2 |
-| 6 | Sayur Lodeh Bu Joko | belum ada 🙋 | baru | **Ditahan** sejak 23 Okt (keputusan Fran: operasional brand masih dibenahi). Riset IG selesai di `BRIEF-Bu-Joko.md`, [CEK] jam/harga/nama belum dijawab | F3 ⏸ |
 
 ## PR — yang belum selesai (diperbarui 22 Okt 2026)
 
@@ -44,14 +43,13 @@ Selesai & live: Pak Joko (F1), Bolu (F5), Aminoto (F4), APW (F2.1–F2.6), fonda
 - Admin (cek oleh Fran, perlu login): buka Admin di HP, coba tombol Preview di brand Draft (harus ada banner "Mode preview"), buka Kesehatan SEO. `ADMIN_HOST` sudah `nobitos.web.id` (23 Okt): `nobitos.web.id/` langsung ke panel, preview tanpa login dialihkan ke Admin.
 - APW: Lighthouse 84 (target 85). Sisa penyebab = animasi masuk foto sajian hero (`gr-dish-in`, LCP menunggu animasi). Opsi: foto pertama langsung tampil tanpa animasi masuk (tampilan berubah sedikit) atau biarkan.
 - APW: putuskan perubahan TUNGKU yang belum di-commit di folder kerja (APW sudah pindah ke GERABAH, jadi kemungkinan dibuang); kirim file foto/video asli tanpa watermark & foto bebek panggang ([CEK] di `BRIEF-APW.md`).
-- Sayur Lodeh Bu Joko: beli domain + A record (F3.1); referensi desain (F3.3); menu & harga sarapan (F3.2).
 - Bolu: cek alamat 3 cabang hasil pin Google Maps (F5.1).
 - Aminoto: jam pesan online dibereskan di web delivery (deliveryaminoto.my.id) setelah pekerjaan ini.
 - Google Search Console + Google Business Profile semua domain (F6.4).
 
 **Dikerjakan Claude (urut, setelah keputusan di atas)**
 1. ~~Platform F2.7 sisa~~ — selesai & live 23 Okt (`8e720c8`, deploy `3d215c3`).
-2. ~~Sayur Lodeh Bu Joko: F3.2–F3.6~~ — ditahan 23 Okt sampai Fran menyatakan operasional brand siap.
+2. ~~F3~~ — dibatalkan 31 Des 2026 (brand nonaktif).
 3. ~~Admin F6.1–F6.11~~ — selesai & live 23 Okt (`6ce5ac7`, deploy `3d215c3`). F6.12 desain baru & F6.13 (akun staf, peran, log, teks template ke DB) live 23 Okt (deploy `66ef961`). Berikutnya F6.14 (SEO). Sisa: F6.4 (🙋 Fran).
 4. QA akhir & serah terima F7.
 
@@ -100,18 +98,7 @@ Sumber: IG https://www.instagram.com/ayampanggangwicaksono/ · TikTok @ayampangg
   - Syarat: tampilan & animasi semua brand tidak berubah (screenshot sebelum/sesudah), tidak ada kedip saat GSAP dimuat belakangan.
   - Ukur sebelum & sesudah, Beranda semua brand (build produksi lokal, median 5–7 run, Chrome dengan `--disable-features=HttpsUpgrades` dan `--host-resolver-rules="MAP <domain> 127.0.0.1:<port>"`; tanpa flag pertama Chrome diam-diam mengukur situs live). Target Performance ≥ 85 semua brand, termasuk Pak Joko (lalu centang F1.3b).
 
-## F3 — Dapur Bu Joko (sarapan) · 9 Nov – 4 Des
-
-Sumber: IG @sayurlodeh.bujoko · Lokasi: Jl. Kartini No.4, Kebonbaru (sama dengan Bakmi Pak Joko Kartini, beda jam).
-
-- [ ] **F3.1** 🙋 Fran beli domain (usulan: `dapurbujoko.web.id`) + A record ke 43.129.49.26.
-> **Ditahan sejak 23 Okt 2026** (Fran: operasional brand masih dibenahi). Lanjut hanya setelah Fran menyatakan brand siap.
-
-- [ ] **F3.2** Riset IG → `BRIEF-Bu-Joko.md`. 🙋 Konfirmasi jam buka pagi & harga. — Riset selesai 23 Okt (`BRIEF-Bu-Joko.md`): jam bentrok antar sumber (lokasi 06.00–14.00, bio IG 05.00–12.00, Fran 06.00–12.00), harga resmi baru paket Nasi + Sayur Lodeh + Gorengan Rp7.000. Konfirmasi Fran ditunda bersama hold.
-- [ ] **F3.3** Usulkan 2–3 referensi desain (nuansa pagi, rumahan). 🙋 Fran pilih.
-- [ ] **F3.4** Template + halaman → screenshot → 🙋 cek.
-- [ ] **F3.5** Animasi + F0 + notice timbal balik: Bu Joko ↔ Bakmi Pak Joko ("sore di tempat yang sama").
-- [ ] **F3.6** Brand baru `dapur-bu-joko`: seed khusus + deploy + cek live.
+## F3 — dibatalkan 31 Des 2026 (brand nonaktif)
 
 ## F4 — Pecel Lele Aminoto · 2 – 20 Nov
 
@@ -218,9 +205,7 @@ Tidak ada task terjadwal. Dipakai hanya jika ada fase yang mundur, atau untuk re
 | 9 Okt | Foto Pak Joko · beli domain APW + A record ke 43.129.49.26 | F1.2, F2.1 |
 | 16 Okt | Pilih referensi desain APW | F2.3 |
 | 23 Okt | Foto APW | F2 |
-| 30 Okt | Keputusan scope Aminoto · beli domain Bu Joko | F4.1, F3.1 |
-| 13 Nov | Pilih referensi Bu Joko + jam & harga sarapan | F3.2, F3.3 |
-| 20 Nov | Foto Bu Joko | F3 |
+| 30 Okt | Keputusan scope Aminoto | F4.1 |
 | 11 Des | Daftar Search Console & Google Business Profile | F6.4 |
 
 ## Risiko

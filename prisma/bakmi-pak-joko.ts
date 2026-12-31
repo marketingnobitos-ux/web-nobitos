@@ -1,5 +1,5 @@
 // Data awal Bakmi Jowo Anglo Pak Joko (BRIEF-Bakmi-Pak-Joko.md Bagian 5 & 6): brand + menu resmi.
-// Konten halaman (hero, cerita, cabang, notice Bu Joko) ada di src/data/brands/bakmi-pak-joko.ts.
+// Konten halaman (hero, cerita, cabang, info tetangga) ada di src/data/brands/bakmi-pak-joko.ts.
 // Upsert per baris: yang sudah ada tidak ditimpa, jadi aman diulang & tidak menimpa isian admin.
 //   npm run bakmi-pak-joko:seed   brand + menu + domain produksi + isPublished=true (prisma/seed-bakmi-pak-joko.ts)
 import { PrismaClient } from "@prisma/client";
