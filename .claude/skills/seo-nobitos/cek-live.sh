@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Cek cepat SEO live 4 domain brand Nobitos (baca saja, tidak mengubah apa pun).
+# Cek cepat SEO live 5 domain brand Nobitos (baca saja, tidak mengubah apa pun).
 # Pakai: bash .claude/skills/seo-nobitos/cek-live.sh
-DOMAINS="pecelleleaminoto.web.id bolusunyaragi.web.id bakmijowopakjoko.web.id ayampanggangwicaksono.web.id"
+DOMAINS="pecelleleaminoto.web.id bolusunyaragi.web.id bakmijowopakjoko.web.id ayampanggangwicaksono.web.id ayamgorengkaripakjoko.web.id"
 
 for d in $DOMAINS; do
   echo "===== $d"

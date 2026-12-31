@@ -1,6 +1,6 @@
 ---
 name: seo-nobitos
-description: Perawatan dan audit SEO 4 website brand Nobitos (Aminoto, Bolu Sunyaragi, Bakmi Pak Joko, APW). Pakai saat Fran minta cek SEO, maintenance SEO, "SEO masih jalan?", audit domain brand, cek setelah deploy, atau mengubah title/description/sitemap/JSON-LD/robots di proyek ini. Menghubungkan skill global /seo dengan fakta, domain, dan aturan kerja proyek ini.
+description: Perawatan dan audit SEO 5 website brand Nobitos (Aminoto, Bolu Sunyaragi, Bakmi Pak Joko, APW, Ayam Goreng Kari). Pakai saat Fran minta cek SEO, maintenance SEO, "SEO masih jalan?", audit domain brand, cek setelah deploy, atau mengubah title/description/sitemap/JSON-LD/robots di proyek ini. Menghubungkan skill global /seo dengan fakta, domain, dan aturan kerja proyek ini.
 ---
 
 # SEO Web Nobitos
@@ -16,6 +16,7 @@ file ini memberi konteks proyek supaya hasilnya tepat dan aman.
 | Bolu Sunyaragi | bolusunyaragi.web.id | EDITORIAL | 3 cabang; ada /galeri; foto produk masih placeholder |
 | Bakmi Jowo Anglo Pak Joko | bakmijowopakjoko.web.id | ANGLO | 2 cabang: Kartini, Ciperna |
 | Ayam Panggang Wicaksono (APW) | ayampanggangwicaksono.web.id | GERABAH | 2 cabang: Kesambi, Sumber. Cipto = data contoh, jangan dipakai |
+| Ayam Goreng Kari Pedas Pak Joko | ayamgorengkaripakjoko.web.id | KARI | 1 outlet: Kartini (satu tempat dengan Bakmi). Tayang 31 Des 2026 |
 
 - `nobitos.web.id` = Admin (robots `Disallow: /`), bukan situs publik. Sayur Lodeh Bu Joko ditunda.
 - Halaman per domain: `/`, `/menu`, `/cabang`, `/cerita` (+ `/galeri` Bolu). Bisnis lokal (rumah makan, Cirebon).
@@ -53,6 +54,9 @@ Cek status: `"$HOME/.claude/skills/seo/scripts/claude-seo" run google_auth.py --
 
 ## Temuan terbuka (2 Des 2026)
 
+- Ayam Goreng Kari (31 Des 2026): sitemap sudah dikirim ke Search Console (Sukses, 4 halaman). Belum: profil Google Maps
+  sendiri (tombol Maps masih membuka profil Bakmi Kartini), nomor WA, baseline drift. PageSpeed mobile 31 Des:
+  Beranda 99, Menu 100, Lokasi 99.
 - APW: telepon kosong di JSON-LD kedua cabang (menunggu nomor WA dari Fran).
 - Bolu: 20 gambar `/placeholder/` di halaman publik (menunggu foto asli).
 - GBP (cek 2 Des): Bolu Stasiun Kejaksan dan APW Sumber belum punya profil di Maps. APW Kesambi ada tapi belum
