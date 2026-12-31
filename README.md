@@ -19,8 +19,14 @@ npm run dev
 Setelah kode di-push:
 
 ```bash
-cd /home/ubuntu/web-nobitos && git pull && npm ci && npx prisma migrate deploy && npm run build && pm2 restart web-nobitos
+ssh nobitos-vps 'bash -s' < scripts/deploy-vps.sh
 ```
+
+Skrip itu mem-backup database, membangun versi baru di folder terpisah di VPS, mengujinya di port lokal, baru menukarnya
+dengan versi yang tayang. Kalau build atau uji gagal, situs live tidak tersentuh. Versi sebelumnya disimpan di
+`/home/ubuntu/web-nobitos-sebelumnya`; untuk kembali ke versi itu jalankan
+`ssh nobitos-vps 'bash -s -- kembali' < scripts/deploy-vps.sh`. Jangan menjalankan `npm run build` langsung di folder live:
+kalau build gagal, file CSS dan JS yang sedang tayang ikut hilang.
 
 Data brand ke DB VPS selalu lewat seed khusus per brand (mis. `npm run apw:seed`), jangan `prisma db seed` penuh.
 
