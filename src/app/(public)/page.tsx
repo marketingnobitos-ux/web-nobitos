@@ -15,6 +15,7 @@ import AngloHome from "@/components/templates/anglo/AngloHome";
 import DadakHome from "@/components/templates/dadak/DadakHome";
 import EditorialHome from "@/components/templates/editorial/EditorialHome";
 import GerabahHome from "@/components/templates/gerabah/GerabahHome";
+import KariHome from "@/components/templates/kari/KariHome";
 import TungkuHome from "@/components/templates/tungku/TungkuHome";
 import { requireActiveBrand } from "@/lib/active-brand";
 import { getActivePromos, getSections } from "@/lib/content";
@@ -32,7 +33,7 @@ export function generateMetadata() {
     const cuisine = brand.servesCuisine[0];
     // Pembuka deskripsi menyebut jenis makanan + kota (mis. "Ayam panggang di Cirebon.") bila tagline belum menyebut kota.
     const local = city && !brand.tagline?.toLowerCase().includes(city.toLowerCase()) ? `${cuisine ?? brand.name} di ${city}. ` : "";
-    const branches = names.length ? ` ${names.length} cabang: ${joinNames(names)}.` : "";
+    const branches = names.length > 1 ? ` ${names.length} cabang: ${joinNames(names)}.` : names.length ? ` Lokasi: ${names[0]}.` : "";
     return {
       title: homeTitle(brand, city),
       absoluteTitle: true,
@@ -123,6 +124,28 @@ export default async function HomePage() {
         {jsonLd}
         <GerabahHome brand={brand} featured={featured} categories={categories.filter((c) => c.items.length > 0)} branches={branches} />
         <TemplateExtras brandId={brand.id} brandName={brand.name} variant="gerabah" />
+      </>
+    );
+  }
+
+  if (brand.template === "KARI") {
+    const [categories, branches] = await Promise.all([
+      prisma.menuCategory.findMany({
+        where: { brandId: brand.id },
+        orderBy: { order: "asc" },
+        select: {
+          id: true,
+          name: true,
+          items: { where: { isAvailable: true }, orderBy: [{ order: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, price: true } },
+        },
+      }),
+      prisma.branch.findMany({ where: { brandId: brand.id }, orderBy: { order: "asc" }, include: { hours: true } }),
+    ]);
+    return (
+      <>
+        {jsonLd}
+        <KariHome categories={categories.filter((c) => c.items.length > 0)} branch={branches[0] ?? null} />
+        <TemplateExtras brandId={brand.id} brandName={brand.name} variant="kari" />
       </>
     );
   }

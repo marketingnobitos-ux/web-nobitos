@@ -8,7 +8,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const DIRS = ["public/brands/aminoto/foto", "public/brands/apw/foto", "public/brands/apw/tiktok"];
+const DIRS = ["public/brands/ayam-goreng-kari/foto", "public/brands/aminoto/foto", "public/brands/apw/foto", "public/brands/apw/tiktok"];
 // [lebar salinan, syarat lebar asli supaya salinan itu dibuat]
 const VARIANTS = [
   [400, (w) => w > 480],

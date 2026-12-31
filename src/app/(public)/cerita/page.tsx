@@ -3,12 +3,13 @@ import AngloStory from "@/components/templates/anglo/AngloStory";
 import DadakStory from "@/components/templates/dadak/DadakStory";
 import EditorialStory from "@/components/templates/editorial/EditorialStory";
 import GerabahStory from "@/components/templates/gerabah/GerabahStory";
+import KariStory from "@/components/templates/kari/KariStory";
 import TungkuStory from "@/components/templates/tungku/TungkuStory";
 import PageJsonLd from "@/components/public/PageJsonLd";
 import { requireActiveBrand } from "@/lib/active-brand";
 import { getSections, type Section } from "@/lib/content";
 import { APW } from "@/data/brands/apw";
-import { angloText, dadakText, gerabahText } from "@/lib/template-text";
+import { angloText, dadakText, gerabahText, kariText } from "@/lib/template-text";
 import { brandPageMetadata } from "@/lib/seo";
 import { altText } from "@/lib/site";
 
@@ -24,6 +25,8 @@ export function generateMetadata() {
             ? (await dadakText()).story.paragraphs[0]
             : brand.template === "GERABAH"
               ? await gerabahText().then((gr) => `${gr.story.lead} ${gr.slogan}`)
+            : brand.template === "KARI"
+              ? (await kariText()).story.paragraphs[1]
             : (await getSections(brand.id, "story")).find((s) => s.key === "profile")?.data.body;
     return {
       title: "Cerita",
@@ -40,6 +43,7 @@ async function CeritaPageContent() {
   if (brand.template === "TUNGKU") return <TungkuStory />;
   if (brand.template === "DADAK") return <DadakStory />;
   if (brand.template === "GERABAH") return <GerabahStory />;
+  if (brand.template === "KARI") return <KariStory />;
   const sections = await getSections(brand.id, "story");
 
   if (brand.template === "EDITORIAL") {

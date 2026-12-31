@@ -2,6 +2,7 @@ import AngloBranches from "@/components/templates/anglo/AngloBranches";
 import BranchCard from "@/components/public/BranchCard";
 import DadakBranches from "@/components/templates/dadak/DadakBranches";
 import GerabahBranches from "@/components/templates/gerabah/GerabahBranches";
+import KariBranch from "@/components/templates/kari/KariBranch";
 import TungkuBranches from "@/components/templates/tungku/TungkuBranches";
 import RestaurantJsonLd from "@/components/public/RestaurantJsonLd";
 import PageJsonLd from "@/components/public/PageJsonLd";
@@ -12,6 +13,11 @@ import { branchNames, brandPageMetadata, joinNames } from "@/lib/seo";
 export function generateMetadata() {
   return brandPageMetadata(async (brand) => {
     const names = await branchNames(brand);
+    // Brand satu outlet tanpa nomor WhatsApp: jangan menjanjikan "cabang" & WhatsApp di hasil pencarian.
+    if (brand.template === "KARI") {
+      const b = await prisma.branch.findFirst({ where: { brandId: brand.id }, orderBy: { order: "asc" }, select: { address: true, openHours: true } });
+      return { title: "Lokasi & Jam Buka", description: `${brand.name}: ${[b?.address, b?.openHours && `Buka ${b.openHours}`].filter(Boolean).join(". ")}.`, path: "/cabang" };
+    }
     return {
       title: "Cabang & Kontak",
       description: `Alamat, jam buka, WhatsApp & Google Maps ${names.length} cabang ${brand.name}: ${joinNames(names)}.`,
@@ -47,6 +53,14 @@ async function CabangPageContent() {
       <>
         {jsonLd}
         <GerabahBranches brandName={brand.name} branches={branches} instagramUrl={brand.instagramUrl} tiktokUrl={brand.tiktokUrl} />
+      </>
+    );
+
+  if (brand.template === "KARI")
+    return (
+      <>
+        {jsonLd}
+        <KariBranch branches={branches} instagramUrl={brand.instagramUrl} />
       </>
     );
 

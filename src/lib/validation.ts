@@ -96,7 +96,7 @@ export const brandSchema = z.object({
   colorAccent: z.preprocess(emptyToNull, z.string().regex(/^#[0-9a-fA-F]{6}$/, "Warna accent harus format #RRGGBB.").nullable()),
   fontHeading: nullableText("Font judul", 100),
   fontBody: nullableText("Font isi", 100),
-  template: z.enum(["BOLD", "EDITORIAL", "ANGLO", "TUNGKU", "DADAK", "GERABAH"], { message: "Template tampilan tidak dikenal." }),
+  template: z.enum(["BOLD", "EDITORIAL", "ANGLO", "TUNGKU", "DADAK", "GERABAH", "KARI"], { message: "Template tampilan tidak dikenal." }),
   instagramUrl: socialUrl("Link Instagram", /^(www\.)?instagram\.com$/i, "https://www.instagram.com/namaakun"),
   tiktokUrl: socialUrl("Link TikTok", /^(www\.)?tiktok\.com$/i, "https://www.tiktok.com/@namaakun"),
   servesCuisine: lines("Jenis masakan", 10, 60),

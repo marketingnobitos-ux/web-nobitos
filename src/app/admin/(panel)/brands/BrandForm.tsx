@@ -15,6 +15,7 @@ const TEMPLATE_OPTIONS = [
   { value: "ANGLO", label: "Anglo — khusus Bakmi Jowo Anglo Pak Joko (teks halaman dari kode)" },
   { value: "DADAK", label: "Dadak — khusus Pecel Lele Aminoto: kartu kaca, hijau tua & stabilo (teks dari kode)" },
   { value: "GERABAH", label: "Gerabah — khusus Ayam Panggang Wicaksono: blok gerabah & arang (teks dari kode)" },
+  { value: "KARI", label: "Kari — khusus Ayam Goreng Kari Pak Joko: blok oranye & krem, foto sajian (teks dari kode)" },
   { value: "BOLD", label: "Bold — tipografi tebal, foto besar (belum dipakai brand mana pun)" },
   { value: "TUNGKU", label: "Tungku — draf lama APW, tidak dipakai (teks dari kode)" },
 ];

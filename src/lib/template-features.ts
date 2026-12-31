@@ -59,6 +59,7 @@ export const TEMPLATE_FEATURES: Record<BrandTemplate, TemplateFeatures> = {
   },
   DADAK: { sections: [], gallery: true, promos: true, dbBranches: true, menuPhotos: true, logo: false, codeFile: "src/data/brands/aminoto.ts", editableText: true, inUse: true },
   GERABAH: { sections: [], gallery: true, promos: true, dbBranches: true, menuPhotos: true, logo: true, codeFile: "src/data/brands/apw-gerabah.ts", editableText: true, inUse: true },
+  KARI: { sections: [], gallery: true, promos: true, dbBranches: true, menuPhotos: false, logo: false, codeFile: "src/data/brands/ayam-goreng-kari.ts", editableText: true, inUse: true },
   TUNGKU: { sections: [], gallery: false, promos: false, dbBranches: true, menuPhotos: true, logo: true, codeFile: "src/data/brands/apw.ts", inUse: false },
 };
 
@@ -68,6 +69,7 @@ export const TEMPLATE_LABEL: Record<BrandTemplate, string> = {
   ANGLO: "Anglo",
   DADAK: "Dadak",
   GERABAH: "Gerabah",
+  KARI: "Kari",
   TUNGKU: "Tungku",
 };
 

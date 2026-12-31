@@ -1,10 +1,10 @@
-// Blok Promo & Galeri di Beranda untuk template yang aslinya tidak punya (ANGLO, DADAK, GERABAH; EDITORIAL hanya promo).
+// Blok Promo & Galeri di Beranda untuk template yang aslinya tidak punya (ANGLO, DADAK, GERABAH, KARI; EDITORIAL hanya promo).
 // Isi dari Admin > Promo & Event dan Galeri Foto. Tidak ada data = blok tidak dirender, jadi situs tetap sama seperti sebelumnya.
 import { getActivePromos } from "@/lib/content";
 import { imageSrcSet, imageVariant } from "@/lib/image";
 import { prisma } from "@/lib/prisma";
 
-export type ExtrasVariant = "anglo" | "dadak" | "gerabah" | "editorial";
+export type ExtrasVariant = "anglo" | "dadak" | "gerabah" | "kari" | "editorial";
 
 const STYLE: Record<ExtrasVariant, { section: string; wrap: string; title: string; card: string; muted: string; photo: string }> = {
   anglo: {
@@ -30,6 +30,14 @@ const STYLE: Record<ExtrasVariant, { section: string; wrap: string; title: strin
     card: "flex flex-col overflow-hidden rounded-[22px] border border-[var(--gr-line)] p-5",
     muted: "gr-caps text-sm text-[var(--gr-cream)]/70",
     photo: "rounded-[16px]",
+  },
+  kari: {
+    section: "py-16 md:py-24",
+    wrap: "kr-wrap",
+    title: "kr-judul text-[clamp(36px,5vw,64px)]",
+    card: "flex flex-col overflow-hidden rounded-[28px] bg-white p-5",
+    muted: "text-sm text-[var(--kr-cokelat)]/75",
+    photo: "rounded-[20px]",
   },
   editorial: {
     section: "py-20 md:py-28",

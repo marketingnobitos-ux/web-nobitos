@@ -12,8 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const origin = await siteOrigin(brand.id);
   const url = (path: string) => new URL(path, origin).toString();
-  // ANGLO, TUNGKU, DADAK & GERABAH tidak punya halaman galeri & detail menu (keduanya redirect), jadi tidak dicantumkan.
-  const anglo = brand.template === "ANGLO" || brand.template === "TUNGKU" || brand.template === "DADAK" || brand.template === "GERABAH";
+  // ANGLO, TUNGKU, DADAK, GERABAH & KARI tidak punya halaman galeri & detail menu (keduanya redirect), jadi tidak dicantumkan.
+  const anglo = brand.template === "ANGLO" || brand.template === "TUNGKU" || brand.template === "DADAK" || brand.template === "GERABAH" || brand.template === "KARI";
 
   // Detail menu /menu/<id> sengaja tidak dicantumkan: halaman itu noindex (audit F6.14).
   const photoCount = anglo ? 0 : await prisma.galleryPhoto.count({ where: { album: { brandId: brand.id } } });

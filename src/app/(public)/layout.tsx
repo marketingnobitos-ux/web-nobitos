@@ -16,6 +16,8 @@ import DadakHeader from "@/components/templates/dadak/DadakHeader";
 import EditorialFooter from "@/components/templates/editorial/EditorialFooter";
 import GerabahFooter from "@/components/templates/gerabah/GerabahFooter";
 import GerabahHeader from "@/components/templates/gerabah/GerabahHeader";
+import KariFooter from "@/components/templates/kari/KariFooter";
+import KariHeader from "@/components/templates/kari/KariHeader";
 import TungkuFooter from "@/components/templates/tungku/TungkuFooter";
 import TungkuHeader from "@/components/templates/tungku/TungkuHeader";
 import EditorialHeader from "@/components/templates/editorial/EditorialHeader";
@@ -24,7 +26,7 @@ import Tracker from "@/components/public/Tracker";
 import { getActiveBrand, requireActiveBrand } from "@/lib/active-brand";
 import { ADMIN_PREVIEW_HEADER } from "@/lib/brand";
 import { darkTones } from "@/lib/color";
-import { isCompleteWeek } from "@/lib/hours";
+import { isCompleteWeek, summarizeWeek } from "@/lib/hours";
 import { prisma } from "@/lib/prisma";
 import { ogImage, siteOrigin } from "@/lib/seo";
 
@@ -59,22 +61,26 @@ export default async function PublicLayout({ children }: { children: React.React
   const tungku = brand.template === "TUNGKU";
   const dadak = brand.template === "DADAK";
   const gerabah = brand.template === "GERABAH";
+  const kari = brand.template === "KARI";
 
   // Warna gelap dominan (--ink) diturunkan dari warna brand, jadi tiap brand punya nuansa sendiri.
   // Editorial: gelapnya sedikit lebih terang (maroon, bukan hampir hitam) & latar terang dari warna secondary.
   // Anglo: warna brief dipakai apa adanya (primary = tinta hitam, secondary = kertas krem).
   // Tungku: teks gelap netral hangat (bukan turunan marun), latar putih; krem (secondary) hanya aksen kecil.
+  // Kari: teks cokelat rempah dari panduan brand, latar krem (secondary).
   // Dadak: hijau tua (primary) dipakai apa adanya untuk teks & tombol, latar terang dari secondary, stabilo = accent.
   const tones = anglo || dadak
     ? { ink: brand.colorPrimary, inkDeep: brand.colorPrimary }
     : tungku
       ? { ink: "#2b211e", inkDeep: "#1c1513" }
+    : kari
+      ? { ink: "#231712", inkDeep: "#231712" }
     : darkTones(brand.colorPrimary, editorial ? { ink: 0.18, inkDeep: 0.13 } : undefined);
   const brandVars = {
     "--brand": brand.colorPrimary,
     ...(tones ? { "--ink": tones.ink, "--ink-deep": tones.inkDeep } : {}),
     ...(brand.colorAccent ? { "--accent": brand.colorAccent } : {}),
-    ...(editorial || anglo || dadak ? { "--paper": brand.colorSecondary } : {}),
+    ...(editorial || anglo || dadak || kari ? { "--paper": brand.colorSecondary } : {}),
     ...(tungku ? { "--paper": "#ffffff", "--cream": brand.colorSecondary } : {}),
   } as CSSProperties;
   // Gerabah: status buka/tutup di header butuh jam tiap cabang (APW: 4 cabang). Jam belum lengkap tidak ditampilkan.
@@ -83,6 +89,9 @@ export default async function PublicLayout({ children }: { children: React.React
         isCompleteWeek(b.hours),
       )
     : [];
+  // Kari: alamat & jam singkat di kanan header, seperti di feed IG-nya.
+  const kariBranch = kari ? await prisma.branch.findFirst({ where: { brandId: brand.id }, orderBy: { order: "asc" }, include: { hours: true } }) : null;
+  const kariInfo = kariBranch ? { place: kariBranch.address.split(/ \(|,/)[0], hours: summarizeWeek(kariBranch.hours) ?? kariBranch.openHours } : null;
 
   return (
     <TemplateFrame
@@ -114,6 +123,8 @@ export default async function PublicLayout({ children }: { children: React.React
             tiktokUrl={brand.tiktokUrl}
             branches={gerabahBranches}
           />
+        ) : kari ? (
+          <KariHeader brandName={brand.name} info={kariInfo} />
         ) : tungku ? (
           <TungkuHeader brandName={brand.name} logoUrl={brand.logoUrl} instagramUrl={brand.instagramUrl} tiktokUrl={brand.tiktokUrl} />
         ) : (
@@ -128,12 +139,14 @@ export default async function PublicLayout({ children }: { children: React.React
           <DadakFooter brand={brand} />
         ) : gerabah ? (
           <GerabahFooter brand={brand} />
+        ) : kari ? (
+          <KariFooter brand={brand} />
         ) : tungku ? (
           <TungkuFooter brand={brand} />
         ) : (
           <BrandFooter brand={brand} />
         )}
-        <BackToTop />
+        <BackToTop compact={kari} />
       </MotionProvider>
       <SmoothScroll />
       {adminPreview ? <PreviewBanner brandName={brand.name} published={brand.isPublished} /> : <Tracker brandSlug={brand.slug} />}

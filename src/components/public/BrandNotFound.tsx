@@ -68,6 +68,25 @@ export default function BrandNotFound({ template }: { template: BrandTemplate })
     );
   }
 
+  if (template === "KARI") {
+    return (
+      <section className="kr-blok kr-oranye py-20 md:py-32">
+        <div className="kr-wrap">
+          <h1 className="kr-judul max-w-[14ch] text-[clamp(44px,6.4vw,96px)]">{TITLE}</h1>
+          <p className="mt-6 max-w-xl text-2xl leading-snug">{BODY}</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/" data-track={trackName("beranda")} className="kr-tombol">
+              Ke Beranda
+            </Link>
+            <Link href="/menu" data-track={trackName("menu")} className="kr-tombol kr-tombol-garis">
+              Lihat menu
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (template === "DADAK") {
     return (
       <section className="mx-auto w-full max-w-[1200px] px-4 pb-24 pt-40 sm:px-6 md:pb-32 md:pt-48 lg:px-10">

@@ -1,4 +1,4 @@
-// Teks halaman template ANGLO, DADAK & GERABAH yang bisa diubah dari Admin > Isi Halaman (F6.13 / F6.8b).
+// Teks halaman template ANGLO, DADAK, GERABAH & KARI yang bisa diubah dari Admin > Isi Halaman (F6.13 / F6.8b).
 // Nilai bawaan tetap di src/data/brands/*.ts. Yang diubah di Admin disimpan sebagai "timpaan" di tabel PageContent
 // (pageKey "teks", sectionKey = nama template, data = { "<jalur>": "teks baru" }), lalu ditimpakan ke objek bawaan saat render.
 // Field yang dikosongkan di Admin kembali ke teks bawaan. Tambah field baru cukup di TEMPLATE_TEXT_FIELDS.
@@ -6,6 +6,7 @@ import { cache } from "react";
 import type { BrandTemplate, Prisma } from "@prisma/client";
 import { AMINOTO } from "@/data/brands/aminoto";
 import { GR } from "@/data/brands/apw-gerabah";
+import { KARI } from "@/data/brands/ayam-goreng-kari";
 import { BAKMI_PAK_JOKO } from "@/data/brands/bakmi-pak-joko";
 import { getActiveBrand } from "@/lib/active-brand";
 import { prisma } from "@/lib/prisma";
@@ -152,9 +153,50 @@ export const TEMPLATE_TEXT_FIELDS: Partial<Record<BrandTemplate, TextGroup[]>> =
       ],
     },
   ],
+  KARI: [
+    {
+      title: "Beranda",
+      fields: [
+        { path: "hero.title", label: "Judul besar (apit *kata* dengan bintang supaya tebal)" },
+        { path: "hero.body", label: "Kalimat di bawah judul", kind: "long" },
+        ...n(3, (i) => [
+          { path: `steps.${i}.title`, label: `Blok ${i + 2} — judul` },
+          { path: `steps.${i}.body`, label: `Blok ${i + 2} — isi`, kind: "long" as const },
+        ]),
+        { path: "lauk.title", label: "Pilihan lauk — judul" },
+        { path: "siram.title", label: "Kulit garing — judul" },
+        { path: "siram.body", label: "Kulit garing — isi", kind: "long" },
+        { path: "siram.tip", label: "Kulit garing — cara makan", kind: "long" },
+        { path: "lokasi.title", label: "Lokasi — judul" },
+        { path: "lokasi.body", label: "Lokasi — isi", kind: "long" },
+      ],
+    },
+    {
+      title: "Cerita",
+      fields: [
+        { path: "story.title", label: "Judul" },
+        ...n(2, (i) => [{ path: `story.paragraphs.${i}`, label: `Paragraf ${i + 1}`, kind: "long" as const }]),
+        ...n(3, (i) => [
+          { path: `story.chapters.${i}.title`, label: `Bagian ${i + 1} — judul` },
+          { path: `story.chapters.${i}.body`, label: `Bagian ${i + 1} — isi`, kind: "long" as const },
+        ]),
+      ],
+    },
+    {
+      title: "Menu, Lokasi & Footer",
+      fields: [
+        { path: "menu.title", label: "Menu — judul" },
+        { path: "menu.note", label: "Menu — catatan harga" },
+        // Jam buka tidak di sini: dibaca dari Admin > Lokasi & Jam Buka.
+        { path: "cabang.title", label: "Lokasi — judul" },
+        { path: "cabang.payment", label: "Lokasi — cara bayar" },
+        { path: "footer.note", label: "Catatan footer" },
+      ],
+    },
+  ],
 };
 
-const DEFAULTS = { ANGLO: BAKMI_PAK_JOKO, DADAK: AMINOTO, GERABAH: GR } as const;
+const DEFAULTS = { ANGLO: BAKMI_PAK_JOKO, DADAK: AMINOTO, GERABAH: GR, KARI } as const;
 type TextTemplate = keyof typeof DEFAULTS;
 
 export function hasTemplateText(template: BrandTemplate): template is TextTemplate {
@@ -220,3 +262,4 @@ const activeText = cache(async (template: TextTemplate) => {
 export const angloText = () => activeText("ANGLO") as Promise<typeof BAKMI_PAK_JOKO>;
 export const dadakText = () => activeText("DADAK") as Promise<typeof AMINOTO>;
 export const gerabahText = () => activeText("GERABAH") as Promise<typeof GR>;
+export const kariText = () => activeText("KARI") as Promise<typeof KARI>;

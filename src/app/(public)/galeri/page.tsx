@@ -18,7 +18,7 @@ export function generateMetadata() {
 // Album foto per brand, klik foto untuk lightbox.
 async function GaleriPageContent() {
   const brand = await requireActiveBrand();
-  if (brand.template === "ANGLO" || brand.template === "TUNGKU" || brand.template === "DADAK" || brand.template === "GERABAH") redirect("/"); // template tanpa halaman galeri
+  if (brand.template === "ANGLO" || brand.template === "TUNGKU" || brand.template === "DADAK" || brand.template === "GERABAH" || brand.template === "KARI") redirect("/"); // template tanpa halaman galeri
 
   const albums = await prisma.galleryAlbum.findMany({
     where: { brandId: brand.id },

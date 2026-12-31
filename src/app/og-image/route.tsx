@@ -41,7 +41,7 @@ export async function GET() {
           {brand.tagline && <div style={{ marginTop: 28, fontSize: 40, opacity: 0.85 }}>{brand.tagline}</div>}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, opacity: 0.75 }}>
-          <div>{names.length ? `${names.length} cabang · ${names.join(" · ")}` : ""}</div>
+          <div>{names.length > 1 ? `${names.length} cabang · ${names.join(" · ")}` : (names[0] ?? "")}</div>
           <div>{origin.hostname}</div>
         </div>
       </div>

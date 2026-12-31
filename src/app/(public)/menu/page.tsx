@@ -3,6 +3,7 @@ import AngloMenu from "@/components/templates/anglo/AngloMenu";
 import DadakMenu from "@/components/templates/dadak/DadakMenu";
 import EditorialMenu from "@/components/templates/editorial/EditorialMenu";
 import GerabahMenu from "@/components/templates/gerabah/GerabahMenu";
+import KariMenu from "@/components/templates/kari/KariMenu";
 import TungkuMenu from "@/components/templates/tungku/TungkuMenu";
 import PageJsonLd from "@/components/public/PageJsonLd";
 import { requireActiveBrand } from "@/lib/active-brand";
@@ -70,6 +71,13 @@ async function MenuPageContent() {
       .map((c) => ({ ...c, items: c.items.filter((i) => i.isAvailable) }))
       .filter((c) => c.items.length > 0);
     return <GerabahMenu tagline={brand.tagline} categories={available} />;
+  }
+  if (brand.template === "KARI") {
+    const available = categories
+      .map((c) => ({ ...c, items: c.items.filter((i) => i.isAvailable) }))
+      .filter((c) => c.items.length > 0);
+    const branch = await prisma.branch.findFirst({ where: { brandId: brand.id }, orderBy: { order: "asc" }, include: { hours: true } });
+    return <KariMenu categories={available} branch={branch} />;
   }
   if (brand.template === "TUNGKU") {
     const available = categories

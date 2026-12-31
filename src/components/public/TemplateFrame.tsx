@@ -17,6 +17,7 @@ const FRAMES: Record<BrandTemplate, ComponentType<FrameProps>> = {
   TUNGKU: dynamic(() => import("@/components/templates/tungku/TungkuFrame")),
   DADAK: dynamic(() => import("@/components/templates/dadak/DadakFrame")),
   GERABAH: dynamic(() => import("@/components/templates/gerabah/GerabahFrame")),
+  KARI: dynamic(() => import("@/components/templates/kari/KariFrame")),
 };
 
 /** Pembungkus situs publik: elemen akar brand + font & gaya template aktif. */

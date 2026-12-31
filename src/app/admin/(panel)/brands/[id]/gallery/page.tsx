@@ -12,7 +12,7 @@ import { addPhotos, createAlbum, deleteAlbum, deletePhoto, reorderPhotos, update
 export const metadata = { title: "Galeri Foto" };
 
 /** Template yang galerinya berupa blok di Beranda (components/public/TemplateExtras.tsx), bukan halaman /galeri. */
-const HOME_BLOCK: string[] = ["ANGLO", "DADAK", "GERABAH"];
+const HOME_BLOCK: string[] = ["ANGLO", "DADAK", "GERABAH", "KARI"];
 
 export default async function BrandGalleryAdmin({ params }: { params: Promise<{ id: string }> }) {
   const brand = await getBrandForAdmin((await params).id);
