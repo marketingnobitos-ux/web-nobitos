@@ -110,6 +110,8 @@ utama() {
   cd "$LIVE"
   git merge -q --ff-only origin/main
   rm -rf "$LAMA"
+  # Tanggal lastmod sitemap dibuat saat build dan dibaca dari folder live, jadi ikut disalin sebelum restart.
+  cp "$BARU/src/data/content-dates.json" "$LIVE/src/data/content-dates.json"
   tukar "$BARU" "$LAMA"
   if tunggu $PORT_LIVE && uji $PORT_LIVE; then
     rm -rf "$BARU"
