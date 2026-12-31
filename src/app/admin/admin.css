@@ -237,6 +237,80 @@
     color: var(--adm-text);
   }
 
+  /* Input tanggal: Safari iPhone memberi lebar bawaan sendiri dan memusatkan isinya. 16px mencegah layar ikut zoom. */
+  .adm-date {
+    display: block;
+    min-width: 0;
+    appearance: none;
+    font-size: 16px;
+  }
+  .adm-date::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
+  /* <dialog> filter: lembar bawah di HP, popover di bawah tombolnya mulai 640px (browser lama: di tengah layar). */
+  .adm-sheet-anchor {
+    anchor-name: --adm-sheet;
+  }
+  .adm-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    margin: 0;
+    overflow-y: auto;
+    border-radius: 28px 28px 0 0;
+    background: var(--adm-cream);
+  }
+  .adm-sheet::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .adm-sheet[open] {
+    animation: adm-sheet-in 0.22s ease-out;
+  }
+  @keyframes adm-sheet-in {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 639px) {
+    body:has(.adm-sheet[open]) {
+      overflow: hidden;
+    }
+  }
+  @media (min-width: 640px) {
+    .adm-sheet {
+      inset: 0;
+      width: 340px;
+      height: fit-content;
+      margin: auto;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .adm-sheet::backdrop {
+      background: rgba(0, 0, 0, 0.15);
+    }
+    .adm-sheet[open] {
+      animation-duration: 0.12s;
+    }
+    @supports (position-area: bottom span-left) {
+      .adm-sheet {
+        position-anchor: --adm-sheet;
+        position-area: bottom span-left;
+        position-try-fallbacks: flip-inline;
+        inset: auto;
+        margin: 8px 0 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .adm-sheet[open] {
+      animation: none;
+    }
+  }
+
   /* Angka KPI besar */
   .adm-kpi-label {
     font-size: 13px;

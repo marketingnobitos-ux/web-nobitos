@@ -1,5 +1,7 @@
 import Link from "next/link";
 import AutoRefresh from "@/components/admin/AutoRefresh";
+import { BrandFilter } from "@/components/admin/BrandSwitcher";
+import DateFilter from "@/components/admin/DateFilter";
 import HoursChart from "@/components/admin/HoursChart";
 import TrendChart from "@/components/admin/TrendChart";
 import { PublishBadge } from "@/components/admin/fields";
@@ -42,9 +44,9 @@ const hourText = (h: number) => `${String(h).padStart(2, "0")}.00`;
 
 const QUICK = [
   { days: 1, label: "Hari ini" },
-  { days: 7, label: "7 hari" },
-  { days: 30, label: "30 hari" },
-  { days: 90, label: "90 hari" },
+  { days: 7, label: "7 hari terakhir" },
+  { days: 30, label: "30 hari terakhir" },
+  { days: 90, label: "90 hari terakhir" },
 ];
 const MAX_SOURCES = 5;
 const MAX_BRANCHES = 6;
@@ -53,7 +55,7 @@ type Search = { from?: string; to?: string; brand?: string };
 
 // Ringkasan harian. Urutan mengikuti pertanyaan yang paling sering: berapa yang datang, naik atau turun, dari mana,
 // dan berapa yang menghubungi cabang. Data teknis ada di "Rincian lain" di bawah.
-// Filter brand ada di pil "Brand aktif" di atas (BrandSwitcher).
+// Filter brand dan tanggal ada di satu baris di bawah judul (BrandFilter, DateFilter).
 export default async function AdminDashboardPage({ searchParams }: { searchParams: Promise<Search> }) {
   const admin = await requireAdmin();
   const params = await searchParams;
@@ -103,12 +105,12 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
   const days = daysBetween(range.from, range.to) + 1;
   const includesToday = range.to === today;
   const quick = includesToday ? QUICK.find((q) => q.days === days) : undefined;
-  const rangeLabel = days === 1 ? shortFmt.format(asDate(range.from)) : `${shortFmt.format(asDate(range.from))} – ${shortFmt.format(asDate(range.to))}`;
-  const periodText = quick ? (quick.days === 1 ? "Hari ini" : `${quick.label} terakhir`) : rangeLabel;
+  const rangeLabel = shortFmt.formatRange(asDate(range.from), asDate(range.to));
+  const periodText = quick?.label ?? rangeLabel;
   const beforeText = days === 1 ? (includesToday ? "kemarin di jam yang sama" : "hari sebelumnya") : `${days} hari sebelumnya`;
   const topSource = sources.find((s) => s.label !== DIRECT_SOURCE);
   const peakHour = hours.indexOf(Math.max(...hours));
-  const query = (from: string, to: string) => new URLSearchParams({ from, to, ...(selected ? { brand: selected.id } : {}) }).toString();
+  const query = new URLSearchParams({ ...range, ...(selected ? { brand: selected.id } : {}) }).toString();
 
   const branchRow = (r: BranchClicks) => (
     <div key={`${r.brandId}/${r.branch}`} className="rounded-[20px] bg-white px-4 py-3">
@@ -143,48 +145,31 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
     <div className="flex flex-col gap-5 lg:gap-6">
       <AutoRefresh seconds={60} />
 
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <h1 className="adm-title">Ringkasan</h1>
-        <p className="text-sm text-[#d4dcc8]">
-          <span className="capitalize">{todayFmt.format(now)}</span> · data sampai {timeFmt.format(now)} WIB
-        </p>
-      </div>
-
-      {/* Rentang tanggal + unduh */}
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Rentang tanggal">
-        {QUICK.map((q) => (
-          <Link key={q.days} href={`/admin?${query(addDays(today, -(q.days - 1)), today)}`} aria-current={quick === q ? "true" : undefined} className="adm-chip !h-11 !px-4 !text-sm lg:!px-5">
-            {q.label}
-          </Link>
-        ))}
-        <details className="relative">
-          <summary aria-current={quick ? undefined : "true"} className="adm-chip !h-11 cursor-pointer list-none !px-4 !text-sm lg:!px-5 [&::-webkit-details-marker]:hidden">
-            {quick ? "Pilih tanggal" : rangeLabel}
-          </summary>
-          <form method="get" className="adm-light fixed inset-x-4 top-1/3 z-40 flex flex-col gap-3 rounded-[28px] bg-[#eef0e2] p-5 shadow-2xl sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-72">
-            <p className="font-bold">Pilih tanggal</p>
-            {selected && <input type="hidden" name="brand" value={selected.id} />}
-            <label className="text-sm font-semibold">
-              Dari
-              <input type="date" name="from" defaultValue={range.from} max={range.to} className="adm-input mt-1" />
-            </label>
-            <label className="text-sm font-semibold">
-              Sampai
-              <input type="date" name="to" defaultValue={range.to} max={todayWib()} className="adm-input mt-1" />
-            </label>
-            <div className="flex items-center gap-3">
-              <button type="submit" className="adm-btn-dark">
-                Terapkan
-              </button>
-              <Link href={`/admin${selected ? `?brand=${selected.id}` : ""}`} className="text-sm font-semibold text-[#2f3d29] hover:underline">
-                Reset
-              </Link>
-            </div>
-          </form>
-        </details>
-        <a href={`/admin/unduh?${query(range.from, range.to)}`} download className="adm-btn-ghost sm:ml-auto">
-          Unduh laporan (Excel)
-        </a>
+      {/* Judul + satu baris filter: brand, tanggal, unduh */}
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div>
+          <h1 className="adm-title">Ringkasan</h1>
+          <p className="mt-2.5 text-sm text-[#d4dcc8]">
+            <span className="capitalize">{todayFmt.format(now)}</span> · data sampai {timeFmt.format(now)} WIB
+          </p>
+        </div>
+        <div role="group" aria-label="Filter laporan" className="flex w-full items-center gap-2 sm:w-auto">
+          <BrandFilter brands={accessible.map(({ id, name }) => ({ id, name }))} value={selected?.id ?? ""} />
+          <DateFilter
+            label={periodText}
+            presets={QUICK.map((q) => ({ label: q.label, from: addDays(today, -(q.days - 1)), to: today, active: q === quick }))}
+            from={range.from}
+            to={range.to}
+            today={today}
+            brandId={selected?.id}
+          />
+          <a href={`/admin/unduh?${query}`} download title="Unduh laporan (Excel)" className="adm-btn-ghost shrink-0 max-sm:!w-11 max-sm:!p-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
+            </svg>
+            <span className="max-sm:sr-only">Unduh laporan (Excel)</span>
+          </a>
+        </div>
       </div>
 
       {/* Kesimpulan + angka utama */}

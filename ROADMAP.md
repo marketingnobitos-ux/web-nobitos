@@ -161,6 +161,7 @@ Sumber: IG https://www.instagram.com/ayampanggangwicaksono/ · TikTok @ayampangg
 - [ ] **F6.15** Ringkasan Admin dibuat lebih mudah untuk harian (31 Des 2026): kalimat kesimpulan, 4 angka utama dengan pembanding periode sebelumnya, asal pengunjung, jam ramai, unduh CSV (`/admin/unduh`). Data teknis pindah ke "Rincian lain". Rentang awal 7 hari.
   - "Menghubungi cabang" = orang (bukan klik) yang menekan WhatsApp, Maps, atau telepon. Kalau hari ini ikut, pembanding berhenti di jam yang sama.
   - Deteksi perangkat dibetulkan: HP Android di browser Instagram dulu tercatat sebagai tablet. Data lama tidak diubah, jadi HP dan tablet ditampilkan digabung.
+  - Filter diringkas jadi satu baris (31 Des 2026): brand, tanggal, unduh. Pilihan tanggal ada di lembar bawah (HP) atau popover (desktop) lewat `DateFilter.tsx`; pil "Brand aktif" tidak tampil di Ringkasan. Dicek di 360, 414, 768, 1280 px dengan data contoh, belum di iPhone.
   - Tahap 2 (belum): link khusus per konten (UTM/QR), kunjungan tim tidak dihitung, kata kunci Search Console, data Google Maps.
 
 ## F7 — QA akhir & serah terima · 14 – 18 Des
