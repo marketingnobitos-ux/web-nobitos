@@ -78,7 +78,7 @@ export function LocationCard({
   heading?: "h2" | "h3";
 }) {
   const Heading = heading;
-  const { ui } = BAKMI_PAK_JOKO;
+  const { ui, neighbor } = BAKMI_PAK_JOKO;
   return (
     <div data-stick className={`ag-paper ag-tape relative flex flex-col p-6 pt-8 text-ink ${className}`}>
       <Heading className="ag-marker text-[2.6rem]">{branch.name}</Heading>
@@ -109,6 +109,15 @@ export function LocationCard({
           </a>
         )}
       </div>
+      {branch.slug === neighbor.branchSlug && (
+        <p className="mt-6 border-t-2 border-dashed border-ink/25 pt-4 leading-relaxed">
+          {neighbor.intro}{" "}
+          <a href={neighbor.url} className="font-bold underline decoration-2 underline-offset-4 hover:decoration-accent">
+            {neighbor.name}
+          </a>
+          , {neighbor.note}
+        </p>
+      )}
     </div>
   );
 }

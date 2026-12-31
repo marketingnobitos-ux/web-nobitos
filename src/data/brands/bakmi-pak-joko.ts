@@ -83,6 +83,15 @@ export const BAKMI_PAK_JOKO = {
     ],
   },
 
+  /** Brand lain di outlet yang sama, ditautkan dari kartu lokasi cabang itu (satu lokasi: Fran 22 Des 2026). */
+  neighbor: {
+    branchSlug: "kartini",
+    intro: "Siang juga ada, di tempat yang sama:",
+    name: "Ayam Goreng Kari Pedas Pak Joko",
+    note: "buka dari jam 10.00.",
+    url: "https://ayamgorengkaripakjoko.web.id",
+  },
+
   // 4.5 Halaman Cabang (WA & Maps dari lynk.id)
   // lat/lng (`geo` JSON-LD) = titik pin dari link Google Maps resmi tiap cabang (dicek 22 Okt 2026).
   branches: [
