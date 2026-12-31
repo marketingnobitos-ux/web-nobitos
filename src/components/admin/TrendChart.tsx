@@ -3,10 +3,12 @@
 import { useState } from "react";
 import type { DailyPoint } from "@/lib/analytics";
 
-// Grafik batang per hari di kartu hitam: satu seri yang bisa dipilih (Pengunjung / Pageview / Klik) + tooltip + tabel.
+// Grafik batang per hari di kartu hitam: satu seri yang bisa dipilih (Pengunjung / Menghubungi cabang / Halaman dibuka) + tooltip + tabel.
 const W = 720;
 const H = 240;
-const PAD = { top: 16, right: 8, bottom: 28, left: 36 };
+const PAD = { top: 16, right: 8, bottom: 34, left: 52 };
+// SVG mengecil mengikuti lebar kartu, jadi di HP teks sumbu ditulis lebih besar supaya tetap terbaca.
+const AXIS_TEXT = "text-[25px] sm:text-[13px]";
 const GAP = 4;
 const BAR = "#5e7a50";
 const BAR_HI = "#a6d27a";
@@ -15,8 +17,8 @@ const GRID = "#2f2f2f";
 
 const SERIES = [
   { key: "visitors", label: "Pengunjung" },
-  { key: "pageviews", label: "Pageview" },
-  { key: "clicks", label: "Klik" },
+  { key: "contacts", label: "Menghubungi cabang" },
+  { key: "pageviews", label: "Halaman dibuka" },
 ] as const;
 type SeriesKey = (typeof SERIES)[number]["key"];
 
@@ -26,7 +28,7 @@ const label = (day: string, full = false) => (full ? fullFmt : dayFmt).format(ne
 
 function niceMax(v: number): number {
   if (v <= 4) return 4;
-  const pow = 10 ** Math.floor(Math.log10(v));
+  const pow = 10 ** Math.floor(Math.log10(v / 4));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => v <= s * 4) ?? pow * 10;
   return step * 4;
 }
@@ -75,7 +77,7 @@ export default function TrendChart({ data }: { data: DailyPoint[] }) {
           {ticks.map((t) => (
             <g key={t}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke={GRID} strokeWidth={1} />
-              <text x={PAD.left - 8} y={y(t)} textAnchor="end" dominantBaseline="middle" fontSize={12} fill={AXIS}>
+              <text x={PAD.left - 8} y={y(t)} textAnchor="end" dominantBaseline="middle" className={AXIS_TEXT} fill={AXIS}>
                 {t}
               </text>
             </g>
@@ -90,7 +92,7 @@ export default function TrendChart({ data }: { data: DailyPoint[] }) {
                   <path d={barPath(x, y(v), barW, h)} fill={i === peak || active === i ? BAR_HI : BAR} opacity={active === null || active === i ? 1 : 0.55} />
                 )}
                 {i % labelEvery === 0 && (
-                  <text x={x + barW / 2} y={H - 6} textAnchor="middle" fontSize={12} fill={AXIS}>
+                  <text x={x + barW / 2} y={H - 6} textAnchor="middle" className={AXIS_TEXT} fill={AXIS}>
                     {label(d.day)}
                   </text>
                 )}
@@ -118,8 +120,8 @@ export default function TrendChart({ data }: { data: DailyPoint[] }) {
             <p>
               Pengunjung: <strong>{point.visitors}</strong>
             </p>
-            <p className="text-gray-600">Pageview: {point.pageviews}</p>
-            <p className="text-gray-600">Klik: {point.clicks}</p>
+            <p className="text-gray-600">Menghubungi cabang: {point.contacts}</p>
+            <p className="text-gray-600">Halaman dibuka: {point.pageviews}</p>
           </div>
         )}
       </div>
@@ -132,8 +134,8 @@ export default function TrendChart({ data }: { data: DailyPoint[] }) {
               <tr>
                 <th className="py-2 pr-4 font-semibold">Tanggal</th>
                 <th className="py-2 pr-4 text-right font-semibold">Pengunjung</th>
-                <th className="py-2 pr-4 text-right font-semibold">Pageview</th>
-                <th className="py-2 text-right font-semibold">Klik</th>
+                <th className="py-2 pr-4 text-right font-semibold">Menghubungi</th>
+                <th className="py-2 text-right font-semibold">Halaman dibuka</th>
               </tr>
             </thead>
             <tbody>
@@ -141,8 +143,8 @@ export default function TrendChart({ data }: { data: DailyPoint[] }) {
                 <tr key={d.day} className="border-t border-[#3a3a3a]">
                   <td className="py-1.5 pr-4">{label(d.day, true)}</td>
                   <td className="py-1.5 pr-4 text-right tabular-nums">{d.visitors}</td>
-                  <td className="py-1.5 pr-4 text-right tabular-nums">{d.pageviews}</td>
-                  <td className="py-1.5 text-right tabular-nums">{d.clicks}</td>
+                  <td className="py-1.5 pr-4 text-right tabular-nums">{d.contacts}</td>
+                  <td className="py-1.5 text-right tabular-nums">{d.pageviews}</td>
                 </tr>
               ))}
             </tbody>
