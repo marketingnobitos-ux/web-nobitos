@@ -84,7 +84,17 @@ utama() {
   cp -p .env "$BARU/.env"
   cd "$BARU"
   npm ci --no-audit --no-fund --loglevel=error
-  nice -n 10 npm run build > build.log 2>&1 || { tail -30 build.log; echo "Build gagal. Situs live tidak berubah."; exit 1; }
+  # Google Fonts sesekali memberi alamat font tanpa akhiran .woff2 dan next/font langsung gagal. Hanya kegagalan itu yang diulang.
+  for ke in 1 2 3 4 5; do
+    nice -n 10 npm run build > build.log 2>&1 && break
+    if [ "$ke" = 5 ] || ! grep -q 'An error occurred in `next/font`' build.log; then
+      tail -30 build.log
+      echo "Build gagal. Situs live tidak berubah."
+      exit 1
+    fi
+    echo "Build ke-$ke gagal mengambil font Google, diulang."
+    sleep 5
+  done
 
   echo "== 3/5 migrasi database"
   npx prisma migrate deploy 2>&1 | tail -2
