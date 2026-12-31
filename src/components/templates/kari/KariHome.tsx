@@ -86,7 +86,7 @@ export default async function KariHome({ categories, branch }: { categories: Cat
                 <a href={mapsLink(branch)} target="_blank" rel="noopener noreferrer" data-track={trackName("maps", branchKey(branch.name))} className="kr-tombol">
                   {t.lokasi.cta}
                 </a>
-                <OpenBadge hours={branch.hours} className="text-[19px] font-bold" />
+                <OpenBadge hours={branch.hours} className="text-[19px] font-bold [&_*]:font-bold" />
               </div>
             </div>
             <KariMap branch={branch} className="aspect-[4/5] rounded-[clamp(20px,2.4vw,32px)] max-lg:aspect-square md:max-lg:aspect-[4/3]" />

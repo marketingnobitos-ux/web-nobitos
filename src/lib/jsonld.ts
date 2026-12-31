@@ -2,6 +2,7 @@
 // dirender di Beranda & Cabang.
 // Aturan: tidak ada data karangan. Field yang nilainya belum ada di DB / src/data/brands tidak dirender.
 import type { Brand } from "@prisma/client";
+import { KARI_PHOTOS } from "@/data/brands/ayam-goreng-kari";
 import { getAngloBranches } from "@/lib/anglo-branches";
 import { formatRupiah, slugify, toIntlPhone } from "@/lib/format";
 import { SCHEMA_DAYS, isCompleteWeek, type DayHours } from "@/lib/hours";
@@ -13,6 +14,11 @@ type JsonLd = Record<string, unknown>;
 /** Jenis usaha schema.org per brand (subtipe FoodEstablishment). Brand yang tidak tercantum = `Restaurant`. */
 const BUSINESS_TYPE: Record<string, string> = {
   "bolu-sunyaragi": "Bakery", // toko kue & oleh-oleh, bukan rumah makan
+};
+
+/** Foto makanan asli untuk `image` cabang. Brand yang tidak ada di sini memakai logo. */
+const BUSINESS_PHOTOS: Record<string, string[]> = {
+  "ayam-goreng-kari": [KARI_PHOTOS.piring.src, KARI_PHOTOS.kariNasi.src, KARI_PHOTOS.nampan.src],
 };
 
 type BranchSource = {
@@ -93,7 +99,7 @@ export async function restaurantJsonLd(brand: Brand): Promise<JsonLd | null> {
   if (branches.length === 0) return null;
 
   const url = (path: string) => new URL(path, origin).toString();
-  const image = url(brand.logoUrl ?? ogImage(brand).url);
+  const image = BUSINESS_PHOTOS[brand.slug]?.map(url) ?? url(brand.logoUrl ?? ogImage(brand).url);
   const sameAs = [brand.instagramUrl, brand.tiktokUrl].filter(Boolean);
 
   const restaurants = branches.map((b) => {
