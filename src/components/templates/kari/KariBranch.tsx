@@ -1,8 +1,9 @@
 import type { Branch, BranchHours } from "@prisma/client";
 import OpenBadge from "@/components/public/OpenBadge";
 import KariHours from "@/components/templates/kari/KariHours";
-import { Judul, Photo, rapat } from "@/components/templates/kari/shared";
-import { KARI_NEIGHBOR, KARI_PHOTOS } from "@/data/brands/ayam-goreng-kari";
+import KariMap from "@/components/templates/kari/KariMap";
+import { Judul, rapat } from "@/components/templates/kari/shared";
+import { KARI_NEIGHBOR } from "@/data/brands/ayam-goreng-kari";
 import { mapsLink, whatsappUrl } from "@/lib/format";
 import { DAY_LABEL, isCompleteWeek } from "@/lib/hours";
 import { socialHandle, waMessage } from "@/lib/site";
@@ -73,7 +74,7 @@ export default async function KariBranch({ branches, instagramUrl }: { branches:
             </div>
 
             <div>
-              <Photo photo={KARI_PHOTOS.kariNasi} sizes="(min-width: 1024px) 42vw, 96vw" className="aspect-square w-full rounded-[clamp(28px,3.4vw,48px)] object-cover" />
+              <KariMap branch={b} className="aspect-square rounded-[clamp(28px,3.4vw,48px)]" />
               <h2 className="kr-judul mt-10 text-[clamp(26px,2.8vw,36px)]">
                 <Judul text="kari dan bakmi, *satu meja*" />
               </h2>

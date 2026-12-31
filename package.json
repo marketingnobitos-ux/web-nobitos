@@ -24,6 +24,7 @@
     "aminoto:seed": "tsx --env-file=.env prisma/seed-aminoto.ts",
     "aminoto:cabang": "tsx --env-file=.env prisma/aminoto-cabang.ts",
     "kari:buat": "tsx --env-file=.env prisma/ayam-goreng-kari.ts",
+    "kari:peta": "tsx scripts/peta-kari.ts",
     "koreksi:fakta": "tsx --env-file=.env prisma/koreksi-fakta.ts",
     "admin:set-password": "tsx --env-file=.env prisma/admin-user.ts",
     "images:variants": "node scripts/image-variants.mjs",

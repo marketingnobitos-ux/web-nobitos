@@ -301,6 +301,55 @@
     transform: translateY(70px);
   }
 }
+/* Peta outlet. Ukuran huruf dalam satuan viewBox (1000 = lebar peta), jadi di HP angkanya lebih besar. */
+.tpl-kari .kr-peta text {
+  fill: var(--kr-cokelat);
+  stroke: #f7eee2;
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  letter-spacing: -0.01em;
+}
+.tpl-kari .kr-peta-tempat {
+  font-size: 38px;
+  font-weight: 700;
+}
+.tpl-kari .kr-peta-jalan {
+  font-size: 32px;
+  stroke: #fff;
+}
+@media (min-width: 640px) {
+  .tpl-kari .kr-peta-tempat {
+    font-size: 28px;
+  }
+  .tpl-kari .kr-peta-jalan {
+    font-size: 24px;
+  }
+}
+.tpl-kari .kr-peta-pin path {
+  fill: var(--kr-oranye);
+  stroke: var(--kr-krem);
+  stroke-width: 6px;
+}
+.tpl-kari .kr-peta-pin circle {
+  fill: var(--kr-krem);
+}
+.tpl-kari .kr-peta-denyut {
+  fill: var(--kr-oranye);
+  opacity: 0.28;
+}
+@keyframes kr-peta-denyut {
+  from {
+    opacity: 0.45;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
 @keyframes kr-zoom {
   from {
     transform: scale(1.35) rotate(-7deg);
@@ -315,6 +364,9 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .tpl-kari .kr-peta-denyut {
+    animation: kr-peta-denyut 2.4s ease-out infinite;
+  }
   .tpl-kari .kr-letak {
     animation: kr-letak 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }

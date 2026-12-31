@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Branch, BranchHours } from "@prisma/client";
 import OpenBadge from "@/components/public/OpenBadge";
 import KariHours from "@/components/templates/kari/KariHours";
+import KariMap from "@/components/templates/kari/KariMap";
 import KariStack from "@/components/templates/kari/KariStack";
 import { Judul, Photo, nomor, rapat } from "@/components/templates/kari/shared";
 import { KARI_MAIN_CATEGORIES, KARI_PHOTOS, KARI_STEP_ITEMS } from "@/data/brands/ayam-goreng-kari";
@@ -88,9 +89,7 @@ export default async function KariHome({ categories, branch }: { categories: Cat
                 <OpenBadge hours={branch.hours} className="text-[19px] font-bold" />
               </div>
             </div>
-            <div className="aspect-[4/5] overflow-hidden rounded-[clamp(20px,2.4vw,32px)] max-lg:aspect-[4/3]">
-              <Photo photo={KARI_PHOTOS.kariNasi} sizes="(min-width: 1024px) 50vw, 110vw" className="kr-zoom h-full w-full object-cover object-[50%_25%]" />
-            </div>
+            <KariMap branch={branch} className="aspect-[4/5] rounded-[clamp(20px,2.4vw,32px)] max-lg:aspect-square md:max-lg:aspect-[4/3]" />
           </div>
         </section>
       )}
