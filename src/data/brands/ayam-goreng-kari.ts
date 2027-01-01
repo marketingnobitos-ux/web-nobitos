@@ -93,8 +93,8 @@ export const KARI_BRANCHES = [
     openHours: "10.00 – 22.00, Rabu libur",
     hours: weeklyHours("10:00", "22:00", [DAY.RABU]),
     // Pin sama dengan Bakmi Jowo Pak Joko Kartini (satu outlet).
-    lat: -6.7096251,
-    lng: 108.558381,
-    mapsUrl: "https://maps.app.goo.gl/GGHteoTdiRDwydY57",
+    lat: -6.7103189,
+    lng: 108.5582472,
+    mapsUrl: "https://www.google.com/maps/place/Ayam+Goreng+Kari+Pak+Joko/data=!4m2!3m1!1s0x2e6ee3585ed986cf:0x18fa51603a55f6b",
   },
 ];

@@ -18,7 +18,7 @@ export function kariMapPoint(lat: number, lng: number): [number, number] {
 
 /** Label tempat & jalan. `angle` mengikuti arah jalannya; `road` = nama jalan (huruf lebih kecil). */
 export const KARI_MAP_LABELS: { text: string[]; lat: number; lng: number; angle?: number; road?: boolean }[] = [
-  { text: ["Masjid", "At\u2011Taqwa"], lat: -6.71, lng: 108.55837 },
+  { text: ["Masjid", "At\u2011Taqwa"], lat: -6.70998, lng: 108.55871 },
   { text: ["Alun\u2011Alun", "Kejaksan"], lat: -6.70974, lng: 108.55949 },
   { text: ["Jl. RA Kartini"], lat: -6.71053, lng: 108.55822, angle: -13, road: true },
   { text: ["Jl. Siliwangi"], lat: -6.7088, lng: 108.55953, angle: 62, road: true },
