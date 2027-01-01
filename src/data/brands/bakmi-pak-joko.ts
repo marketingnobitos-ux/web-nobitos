@@ -102,8 +102,8 @@ export const BAKMI_PAK_JOKO = {
       // Fran 8 Des 2026: tutup 23.00 (sempat ditulis 23.30), sama dengan Google Maps.
       hours: "16.00 – 23.00, Rabu libur",
       openingHours: weeklyHours("16:00", "23:00", [DAY.RABU]),
-      lat: -6.7096251,
-      lng: 108.558381,
+      lat: -6.7103189,
+      lng: 108.5582472,
       whatsapp: "0851-9602-8889",
       mapsUrl: "https://maps.app.goo.gl/GGHteoTdiRDwydY57",
     },
