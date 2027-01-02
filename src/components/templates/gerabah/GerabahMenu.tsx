@@ -1,101 +1,67 @@
-import { BoardHero, Kicker, Pill, WRAP, categoryAnchor, formatHarga } from "@/components/templates/gerabah/shared";
-import { GR_PHOTOS } from "@/data/brands/apw-gerabah";
-import { imageSrcSet } from "@/lib/image";
+import GerabahMenuNav from "@/components/templates/gerabah/GerabahMenuNav";
+import { Button, H2, PageHero, Photo, WRAP, categoryAnchor, formatHarga, formatPortion } from "@/components/templates/gerabah/shared";
 import { gerabahText } from "@/lib/template-text";
 import { trackName } from "@/lib/track";
 
 type Item = { id: string; name: string; description: string | null; price: number; portion: string | null; imageUrl: string | null };
 type Category = { id: string; name: string; items: Item[] };
 
-/**
- * Halaman Menu Gerabah: papan judul, pil lompat kategori (lengket di atas), lalu tiap kategori:
- * menu berfoto jadi kartu, sisanya baris harga bertitik penuntun. Katalog saja, tanpa tombol pesan.
- */
+/** Halaman Menu: nama kategori menempel di kiri, foto & daftar harga di kanan, tanpa kartu. */
 export default async function GerabahMenu({ tagline, categories }: { tagline: string | null; categories: Category[] }) {
   const GR = await gerabahText();
   return (
     <>
-      <BoardHero
-        kicker="Menu & harga"
-        title={GR.menu.title}
-        lead={tagline ?? undefined}
-        dish={GR_PHOTOS.sajian}
-        aside={
-          <p className="gr-glass max-w-[300px] px-5 py-4 text-sm leading-relaxed">
-            <span className="gr-caps block text-[var(--gr-gold)]">Catatan</span>
-            <span className="mt-1.5 block">{GR.menu.note}</span>
-          </p>
-        }
-      />
+      <PageHero title={GR.menu.title} lead={tagline ?? undefined} />
 
       {categories.length > 0 ? (
         <>
-          <nav aria-label="Kategori menu" className="sticky top-0 z-20 border-b border-[var(--gr-line)] bg-[rgb(22_19_17/0.88)] backdrop-blur-md">
-            <ul className={`${WRAP} gr-scroll flex gap-2 overflow-x-auto py-3`}>
-              {categories.map((c) => (
-                <li key={c.id} className="shrink-0">
-                  <a href={`#${categoryAnchor(c.name)}`} className="gr-pill !min-h-0 !py-2 !text-[13px]">
-                    {c.name}
-                    <span className="text-[var(--gr-cream)]/55">{c.items.length}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <GerabahMenuNav items={categories.map((c) => ({ id: categoryAnchor(c.name), label: c.name }))} />
 
-          <div className="bg-[var(--gr-char)]">
-            {categories.map((c, i) => {
-              const withPhoto = c.items.filter((item) => item.imageUrl);
+          <div className={WRAP}>
+            {categories.map((c) => {
+              const photos = c.items.filter((item) => item.imageUrl);
               const rows = c.items.filter((item) => !item.imageUrl);
+              const id = categoryAnchor(c.name);
               return (
-                <section
-                  key={c.id}
-                  id={categoryAnchor(c.name)}
-                  aria-labelledby={`${categoryAnchor(c.name)}-title`}
-                  className="scroll-mt-20 border-b border-[var(--gr-line)] py-16 md:py-20"
-                >
-                  <div className={WRAP}>
-                    <div className="flex items-end justify-between gap-6 border-b border-[var(--gr-line)] pb-6">
-                      <div>
-                        <p className="gr-caps text-[var(--gr-gold)]">{String(i + 1).padStart(2, "0")}</p>
-                        <h2 id={`${categoryAnchor(c.name)}-title`} className="gr-display mt-3 text-[clamp(36px,5vw,64px)]">
-                          {c.name}
-                        </h2>
-                      </div>
-                      <p className="gr-caps shrink-0 text-[var(--gr-cream)]/60">{c.items.length} menu</p>
-                    </div>
+                <section key={c.id} id={id} aria-labelledby={`${id}-title`} className="grid scroll-mt-32 gap-x-16 gap-y-8 border-b border-[var(--gr-line)] py-16 last:border-0 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                  <div>
+                    <h2 id={`${id}-title`} className={`${H2} lg:sticky lg:top-44`}>
+                      {c.name}
+                    </h2>
+                  </div>
 
-                    {withPhoto.length > 0 && (
-                      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {withPhoto.map((item) => (
-                          <li key={item.id} className="flex flex-col overflow-hidden rounded-[24px] bg-[var(--gr-slate)] ring-1 ring-[var(--gr-line)]">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={item.imageUrl!} srcSet={imageSrcSet(item.imageUrl!)} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={`${item.name} Ayam Panggang Wicaksono`} width={576} height={432} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
-                            <div className="flex flex-1 flex-col p-6">
-                              <div className="flex items-start justify-between gap-4">
-                                <h3 className="gr-display text-[22px] leading-tight">{item.name}</h3>
-                                <p className="shrink-0 rounded-full bg-[var(--gr-gold)] px-3 py-1 text-sm font-bold text-[var(--gr-char)]">{formatHarga(item.price)}</p>
-                              </div>
-                              {item.portion && <p className="gr-caps mt-3 text-[var(--gr-cream)]/60">{item.portion}</p>}
-                              {item.description && <p className="mt-3 text-[15px] leading-relaxed text-[var(--gr-cream)]/80">{item.description}</p>}
+                  <div>
+                    {photos.length > 0 && (
+                      <ul className="grid gap-x-7 gap-y-11 sm:grid-cols-2">
+                        {photos.map((item) => (
+                          <li key={item.id} className="gr-muncul">
+                            <Photo
+                              photo={{ src: item.imageUrl!, alt: `${item.name} Ayam Panggang Wicaksono`, width: 960, height: 720 }}
+                              sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 100vw"
+                              className="aspect-[4/3]"
+                            />
+                            <div className="mt-5 flex items-baseline justify-between gap-4">
+                              <h3 className="gr-heading text-[21px]">{item.name}</h3>
+                              <p className="gr-heading shrink-0 text-[21px] tabular-nums text-[var(--gr-bara)]">{formatHarga(item.price)}</p>
                             </div>
+                            {item.portion && <p className="mt-1 text-[15px] text-[var(--gr-dim)]">{formatPortion(item.portion)}</p>}
+                            {item.description && <p className="mt-2 text-base leading-[1.6] text-[var(--gr-soft)]">{item.description}</p>}
                           </li>
                         ))}
                       </ul>
                     )}
 
                     {rows.length > 0 && (
-                      <ul className={`grid gap-x-12 sm:grid-cols-2 ${withPhoto.length ? "mt-8" : "mt-6"}`}>
+                      <ul className={photos.length ? "mt-10" : ""}>
                         {rows.map((item) => (
-                          <li key={item.id} className="border-b border-[var(--gr-line)] py-4">
-                            <div className="flex items-baseline gap-3 text-[17px]">
-                              <h3 className="font-medium">{item.name}</h3>
-                              <span aria-hidden className="gr-leader" />
-                              <p className="font-semibold tabular-nums text-[var(--gr-gold)]">{formatHarga(item.price)}</p>
+                          <li key={item.id} className="flex items-baseline justify-between gap-6 border-b border-[var(--gr-line)] py-4 last:border-0">
+                            <div>
+                              <h3 className="text-[18px] font-medium tracking-[-0.01em] md:text-[20px]">{item.name}</h3>
+                              {(item.portion || item.description) && (
+                                <p className="mt-1 text-[15px] text-[var(--gr-dim)]">{[item.portion && formatPortion(item.portion), item.description].filter(Boolean).join(" · ")}</p>
+                              )}
                             </div>
-                            {(item.portion || item.description) && (
-                              <p className="mt-1 text-sm text-[var(--gr-cream)]/65">{[item.portion, item.description].filter(Boolean).join(" · ")}</p>
-                            )}
+                            <p className="shrink-0 text-[18px] font-medium tabular-nums text-[var(--gr-bara)] md:text-[20px]">{formatHarga(item.price)}</p>
                           </li>
                         ))}
                       </ul>
@@ -106,20 +72,24 @@ export default async function GerabahMenu({ tagline, categories }: { tagline: st
             })}
           </div>
 
-          <section className="gr-lines bg-[var(--gr-clay)] py-16 md:py-20">
-            <div className={`${WRAP} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}>
+          <section aria-labelledby="pesan-title" className="bg-[var(--gr-clay)] py-20 md:py-28">
+            <div className={`${WRAP} flex flex-wrap items-end justify-between gap-x-16 gap-y-8`}>
               <div>
-                <Kicker className="text-[var(--gr-cream)]/80">{GR.menu.lead}</Kicker>
-                <p className="gr-serif mt-4 text-[clamp(30px,4vw,48px)]">Pesan langsung di tempat, ya.</p>
+                <h2 id="pesan-title" className={H2}>
+                  Pesan langsung di tempat, ya.
+                </h2>
+                <p className="mt-5 max-w-[58ch] text-[17px] leading-[1.65] text-[var(--gr-soft)]">
+                  {GR.menu.note} {GR.menu.lead}
+                </p>
               </div>
-              <Pill href="/cabang" track={trackName("cabang")} variant="gold">
-                Lokasi &amp; jam buka
-              </Pill>
+              <Button href="/cabang" track={trackName("cabang")}>
+                Cari cabang
+              </Button>
             </div>
           </section>
         </>
       ) : (
-        <p className={`${WRAP} py-20 text-[var(--gr-cream)]/70`}>Menu belum tersedia.</p>
+        <p className={`${WRAP} pb-24 text-[var(--gr-soft)]`}>Menu belum tersedia.</p>
       )}
     </>
   );

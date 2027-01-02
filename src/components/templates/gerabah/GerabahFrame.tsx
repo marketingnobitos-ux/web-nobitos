@@ -1,12 +1,17 @@
 import type { ComponentProps } from "react";
-import { Archivo, Fraunces } from "next/font/google";
+import { Inter } from "next/font/google";
 import "@/styles/tpl-gerabah.css";
 
-// Template Gerabah (APW, referensi "Daily Dishes Lab"): judul & teks Archivo (variabel, sumbu lebar untuk judul kapital),
-// aksen serif Fraunces. Dimuat lewat TemplateFrame, hanya untuk brand GERABAH.
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", preload: false, variable: "--font-archivo" });
-const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], display: "swap", preload: false, variable: "--font-fraunces" });
+// Template Gerabah (Ayam Panggang Wicaksono, "Bara & Asap"). Satu file Inter variabel dengan sumbu opsz:
+// ukuran besar otomatis berbentuk Inter Display, sama dengan huruf di Feed IG & Sampul Facebook.
+const inter = Inter({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+  preload: false,
+  variable: "--font-apw-inter",
+});
 
 export default function GerabahFrame({ className, ...props }: ComponentProps<"div">) {
-  return <div {...props} className={`${archivo.variable} ${fraunces.variable} tpl-gerabah ${className ?? ""}`} />;
+  return <div {...props} className={`${inter.variable} tpl-gerabah ${className ?? ""}`} />;
 }

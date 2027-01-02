@@ -16,14 +16,14 @@ export const APW_BRAND = {
   slug: APW_SLUG,
   name: "Ayam Panggang Wicaksono",
   tagline: APW.tagline,
-  // Warna dari menu cetak: marun tua (header & tombol), emas (aksen), krem terang (latar).
-  colorPrimary: "#6B0F14",
-  colorSecondary: "#FBF4E8",
-  colorAccent: "#F5A623",
+  // Warna resmi Feed IG "Bara & Asap" (keputusan Fran 2 Jan 2027): arang gelap, oranye bara, krem hangat.
+  colorPrimary: "#1C1411",
+  colorSecondary: "#FAF5F0",
+  colorAccent: "#E5734D",
   fontHeading: "M PLUS Rounded 1c",
   fontBody: "Nunito Sans",
   template: "GERABAH" as const,
-  // Logo dari foto profil Instagram resmi (150 px). TODO: konfirmasi Fran — file logo resolusi tinggi.
+  // Logo bulat transparan resolusi tinggi (512 px) dari aset resmi APW.
   logoUrl: "/brands/apw/foto/logo-apw.webp",
   faviconUrl: "/brands/apw/favicon.png",
   instagramUrl: "https://www.instagram.com/ayampanggangwicaksono/",

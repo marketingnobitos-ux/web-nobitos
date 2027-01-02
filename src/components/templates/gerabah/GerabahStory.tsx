@@ -1,60 +1,51 @@
-import { BoardHero, Kicker, Photo, Pill, WRAP } from "@/components/templates/gerabah/shared";
+import { Button, PageHero, Photo, TextLink, WRAP } from "@/components/templates/gerabah/shared";
 import { GR_PHOTOS } from "@/data/brands/apw-gerabah";
 import { gerabahText } from "@/lib/template-text";
 import { trackName } from "@/lib/track";
 
-/** Halaman Cerita Gerabah: papan judul, tiga bab foto & teks berselang-seling, kartu kaca tambahan, penutup. */
+/** Halaman Cerita: deretan tungku selebar layar, lalu tiga bab dengan foto besar berselang-seling. */
 export default async function GerabahStory() {
-  const GR = await gerabahText();
-  const { story } = GR;
+  const { story } = await gerabahText();
   return (
     <>
-      <BoardHero kicker={GR.since} title={story.title} lead={story.lead} dish={GR_PHOTOS.ayamTungku} />
+      <PageHero title={story.title} lead={story.lead} />
 
-      <div className="bg-[var(--gr-char)]">
+      <Photo photo={GR_PHOTOS.deretTungku} sizes="100vw" priority className="aspect-[4/3] !rounded-none sm:aspect-[16/9] lg:aspect-auto lg:h-[min(78vh,820px)]" />
+
+      <div className={`${WRAP} grid gap-20 py-20 md:gap-32 md:py-36`}>
         {story.chapters.map((ch, i) => (
-          <section key={ch.title} aria-labelledby={`bab-${i}`} className="border-b border-[var(--gr-line)] py-16 md:py-24">
-            <div className={`${WRAP} grid items-center gap-10 md:grid-cols-2 md:gap-16`}>
-              <Photo
-                photo={GR_PHOTOS[ch.photo]}
-                className={`aspect-[4/5] w-full rounded-[28px] ring-1 ring-[var(--gr-line)] md:max-h-[640px] ${i % 2 === 1 ? "md:order-2" : ""}`}
-              />
-              <div>
-                <p className="gr-display text-[64px] leading-none text-[var(--gr-clay)]">{String(i + 1).padStart(2, "0")}</p>
-                <Kicker className="mt-6 text-[var(--gr-cream)]/75">{ch.kicker}</Kicker>
-                <h2 id={`bab-${i}`} className="gr-serif mt-4 text-[clamp(34px,4.4vw,56px)]">
-                  {ch.title}
-                </h2>
-                <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.75] text-[var(--gr-cream)]/85">{ch.body}</p>
-              </div>
+          <section key={ch.title} aria-labelledby={`bab-${i}`} className="grid items-center gap-x-16 gap-y-7 md:grid-cols-2 xl:gap-x-24">
+            <Photo photo={GR_PHOTOS[ch.photo]} sizes="(min-width: 1280px) 560px, (min-width: 768px) 46vw, 100vw" className={`aspect-[5/4] lg:!rounded-[28px] ${i % 2 === 1 ? "md:order-2" : ""}`} />
+            <div className="gr-muncul">
+              <h2 id={`bab-${i}`} className="gr-display text-[clamp(32px,3.9vw,54px)]">
+                {ch.title}
+              </h2>
+              <p className="mt-5 max-w-[50ch] text-[17px] leading-[1.7] text-[var(--gr-soft)]">{ch.body}</p>
             </div>
           </section>
         ))}
       </div>
 
-      <section aria-labelledby="extras-title" className="gr-lines bg-[var(--gr-leaf)] py-16 md:py-24">
+      <div className="bg-[var(--gr-clay)] py-20 md:py-28">
         <div className={WRAP}>
-          <h2 id="extras-title" className="gr-display text-[clamp(32px,4vw,56px)]">
-            Datang ke sini
-          </h2>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-x-12 gap-y-12 md:grid-cols-3">
             {story.extras.map((x) => (
-              <li key={x.title} className="gr-glass p-6 md:p-7">
-                <h3 className="gr-serif text-[26px]">{x.title}</h3>
-                <p className="mt-3 leading-relaxed text-[var(--gr-cream)]/90">{x.body}</p>
+              <li key={x.title} className="gr-muncul">
+                <h2 className="gr-heading text-[25px]">{x.title}</h2>
+                <p className="mt-3 max-w-[44ch] text-base leading-[1.65] text-[var(--gr-soft)]">{x.body}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Pill href="/menu" track={trackName("menu")} variant="gold">
+          <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Button href="/menu" track={trackName("menu")}>
               Lihat menu
-            </Pill>
-            <Pill href="/cabang" track={trackName("cabang")}>
-              Lokasi &amp; jam
-            </Pill>
+            </Button>
+            <TextLink href="/cabang" track={trackName("cabang")}>
+              Cari cabang
+            </TextLink>
           </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }

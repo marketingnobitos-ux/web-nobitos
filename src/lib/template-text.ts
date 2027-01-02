@@ -105,6 +105,13 @@ export const TEMPLATE_TEXT_FIELDS: Partial<Record<BrandTemplate, TextGroup[]>> =
       ],
     },
     {
+      title: "Beranda — Hero",
+      fields: [
+        { path: "home.hero.title", label: "Judul (satu baris per baris tampilan; baris terakhir oranye)", kind: "lines" },
+        { path: "home.hero.body", label: "Isi", kind: "long" },
+      ],
+    },
+    {
       title: "Beranda — Proses",
       fields: [
         { path: "home.proses.title", label: "Judul (satu baris per baris tampilan)", kind: "lines" },

@@ -130,6 +130,16 @@
     640,
     1200
   ],
+  "/brands/apw/foto/asap-tungku-dekat.webp": [
+    400,
+    640,
+    1170
+  ],
+  "/brands/apw/foto/ayam-dekat.webp": [
+    400,
+    640,
+    1200
+  ],
   "/brands/apw/foto/cabang-kesambi-malam.webp": [
     400,
     720
@@ -151,6 +161,11 @@
     640,
     1000
   ],
+  "/brands/apw/foto/deret-tungku.webp": [
+    400,
+    640,
+    1296
+  ],
   "/brands/apw/foto/hero-piring-ayam.webp": [
     400,
     640,
@@ -159,6 +174,23 @@
   "/brands/apw/foto/hero-sajian-terang.webp": [
     400,
     720
+  ],
+  "/brands/apw/foto/langkah-angkat.webp": [
+    400,
+    870
+  ],
+  "/brands/apw/foto/langkah-bumbu.webp": [
+    400,
+    740
+  ],
+  "/brands/apw/foto/langkah-tungku.webp": [
+    400,
+    640,
+    960
+  ],
+  "/brands/apw/foto/logo-apw.webp": [
+    400,
+    512
   ],
   "/brands/apw/foto/menu-ayam-panggang-kampung.webp": [
     400,
@@ -171,16 +203,27 @@
   "/brands/apw/foto/menu-ayam-panggang.webp": [
     400,
     640,
-    1200
+    960
   ],
   "/brands/apw/foto/menu-bebek-panggang.webp": [
     400,
-    720
+    640,
+    960
   ],
   "/brands/apw/foto/menu-nasi.webp": [
     400,
     640,
     1200
+  ],
+  "/brands/apw/foto/piring-di-tangan.webp": [
+    400,
+    640,
+    1170
+  ],
+  "/brands/apw/foto/suasana-malam.webp": [
+    400,
+    640,
+    1170
   ],
   "/brands/apw/foto/suasana-warung-ramai.webp": [
     400,
@@ -228,7 +271,7 @@
   ],
   "/brands/apw/tiktok/piring-sambal.webp": [
     400,
-    576
+    864
   ],
   "/brands/apw/tiktok/sajian-piring-atas.webp": [
     400,

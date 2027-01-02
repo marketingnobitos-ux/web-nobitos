@@ -146,7 +146,7 @@ export default async function PublicLayout({ children }: { children: React.React
         ) : (
           <BrandFooter brand={brand} />
         )}
-        <BackToTop compact={kari} />
+        <BackToTop compact={kari || gerabah} />
       </MotionProvider>
       <SmoothScroll />
       {adminPreview ? <PreviewBanner brandName={brand.name} published={brand.isPublished} /> : <Tracker brandSlug={brand.slug} />}
