@@ -26,10 +26,21 @@ const ALTERNATE_NAME: Record<string, string> = {
   "ayam-goreng-kari": "Ayam Goreng Kari Pedas Pak Joko", // tulisan di logo; `name` mengikuti profil Google
 };
 
+/**
+ * Akun resmi yang belum punya kolom di tabel Brand (Threads, Facebook). Dicek 2 Jan 2027: semua halaman terbuka dan memakai nama brand.
+ * Facebook Bakmi belum dimasukkan karena namanya masih "Mas Joko".
+ */
+const EXTRA_SOCIALS: Record<string, string[]> = {
+  aminoto: ["https://www.threads.com/@pecellele.aminoto", "https://www.facebook.com/pecelelesambeldadakaminoto/"],
+  apw: ["https://www.threads.com/@ayampanggangwicaksono"],
+  "ayam-goreng-kari": Object.values(KARI_SOCIALS),
+  "bakmi-pak-joko": ["https://www.threads.com/@bakmi.pakjoko"],
+  "bolu-sunyaragi": ["https://www.threads.com/@bolu_sunyaragi", "https://www.facebook.com/bolu.sunyaragi/"],
+};
+
 /** Semua akun resmi brand untuk sameAs dan llms.txt: kolom Brand + akun yang masih ditulis di kode. */
 export function socialUrls(brand: Brand): string[] {
-  const extra = brand.slug === "ayam-goreng-kari" ? Object.values(KARI_SOCIALS) : [];
-  return [brand.instagramUrl, brand.tiktokUrl, ...extra].filter((u): u is string => Boolean(u));
+  return [brand.instagramUrl, brand.tiktokUrl, ...(EXTRA_SOCIALS[brand.slug] ?? [])].filter((u): u is string => Boolean(u));
 }
 
 type BranchSource = {

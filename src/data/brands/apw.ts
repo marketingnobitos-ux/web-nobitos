@@ -27,15 +27,15 @@ export const APW_IMAGES = {
   },
   ceritaDeretan: {
     src: "/brands/apw/foto/cerita-deretan-tungku.webp",
-    alt: "Juru masak membuka tutup tungku gerabah yang berasap di dapur warung",
+    alt: "Juru masak membuka tutup tungku gerabah yang berasap di dapur Ayam Panggang Wicaksono",
   },
   suasana: {
     src: "/brands/apw/foto/suasana-warung-ramai.webp",
-    alt: "Warung Ayam Panggang Wicaksono ramai pengunjung di bawah spanduk merah saat senja",
+    alt: "Outlet Ayam Panggang Wicaksono ramai pengunjung di bawah spanduk merah saat senja",
   },
   cabang: {
     src: "/brands/apw/foto/cabang-kesambi-malam.webp",
-    alt: "Tampak depan warung Ayam Panggang Wicaksono di Kesambi pada malam hari, penuh pengunjung",
+    alt: "Tampak depan outlet Ayam Panggang Wicaksono di Kesambi pada malam hari, penuh pengunjung",
   },
   logo: { src: "/brands/apw/foto/logo-apw.webp", alt: "Logo Ayam Panggang Wicaksono" },
 } as const;
@@ -98,7 +98,7 @@ export const APW_CILEDUG = {
   name: "Ciledug",
   area: "Ciledug, Kab. Cirebon",
   // Pin & koordinat sama dengan cabang Ciledug di src/data/brands/aminoto.ts.
-  address: "Dekat pintu tol Ciledug, Kec. Ciledug, Kabupaten Cirebon 45188",
+  address: "Dekat pintu tol Ciledug, Ciledug Kulon, Kec. Ciledug, Kabupaten Cirebon 45188",
   openHours: "10.00 – 22.00 WIB, setiap hari",
   hours: weeklyHours("10:00", "22:00"),
   whatsapp: null as string | null,
@@ -147,7 +147,7 @@ export const APW = {
     chapters: [
       {
         title: "Dari tungku gerabah",
-        body: "Di warung kami di Jl. DR. Cipto Mangunkusumo, Kesambi, deretan tungku gerabah jadi pusat dapur. Ayam yang sudah dibaluri bumbu rempah masuk ke dalam tungku, lalu dipanggang di sana.",
+        body: "Di outlet kami di Jl. DR. Cipto Mangunkusumo, Kesambi, deretan tungku gerabah jadi pusat dapur. Ayam yang sudah dibaluri bumbu rempah masuk ke dalam tungku, lalu dipanggang di sana.",
         image: "ceritaDeretan",
       },
       {

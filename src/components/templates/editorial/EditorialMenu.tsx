@@ -3,6 +3,14 @@ import { formatRupiah } from "@/lib/format";
 
 type Category = { id: string; name: string; items: { id: string; name: string; description: string | null; price: number; isAvailable: boolean }[] };
 
+/** Hal yang sering ditanya sebelum beli (sumber: Fakta Brand Bolu Sunyaragi, bagian 3 dan 4). */
+const NOTES = [
+  "Menu dan harga di sini berlaku di outlet Kartini dan Kedawung. Outlet Stasiun Kejaksan punya menu dan harga sendiri.",
+  "Bolen Crispy hanya ada di outlet Kartini.",
+  "Tahan 4–5 hari di suhu ruang, dihitung dari tanggal produksi di dus. Bolu gulung abon sapi 4 hari, bolen 1 hari.",
+  "Beli langsung di outlet, lewat GrabFood untuk dalam Cirebon, atau WhatsApp sampai pukul 20.00. Belum bisa kirim ke luar kota.",
+];
+
 /**
  * Menu template Editorial: daftar harga tipografis seperti menu restoran.
  * Per kategori; nama di kiri, garis titik penghubung, harga di kanan, deskripsi singkat di bawahnya.
@@ -26,6 +34,15 @@ export default function EditorialMenu({ brandName, categories }: { brandName: st
           <p className="mt-6 max-w-md text-lg text-ink/65">
             Dioven tiap pagi. Harga bisa berubah sewaktu-waktu; tanyakan ketersediaan di toko.
           </p>
+        </Reveal>
+        <Reveal delay={0.22}>
+          <ul aria-label="Catatan sebelum beli" className="mt-10 grid max-w-4xl gap-x-12 gap-y-5 sm:grid-cols-2">
+            {NOTES.map((note) => (
+              <li key={note} className="border-t border-ink/15 pt-4 text-[0.95rem] leading-relaxed text-ink/70">
+                {note}
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </header>
 

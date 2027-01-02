@@ -34,7 +34,7 @@ export async function GET() {
     "",
     `> ${[brand.tagline?.replace(/([^.!?])$/, "$1."), cuisine && city ? `${cuisine} di ${city}.` : null].filter(Boolean).join(" ")}`,
     "",
-    `Situs ini berisi menu, harga, jam buka, dan lokasi. Tidak ada pemesanan online: datang langsung${branches.some((b) => b.whatsapp) ? " atau hubungi WhatsApp cabang" : " ke outlet"}.`,
+    `Situs ini berisi menu, harga, jam buka, dan lokasi, dan tidak menerima pesanan. Datang langsung${branches.some((b) => b.whatsapp) ? " atau hubungi WhatsApp cabang" : " ke outlet"}.`,
     "",
     "## Halaman",
     `- [Menu & harga](${url("/menu")})`,

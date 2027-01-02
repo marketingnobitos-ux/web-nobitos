@@ -142,14 +142,14 @@ export const AMINOTO = {
     pageSub: "Tiga cabang di Cirebon · Buka setiap hari 10.00–22.00, Jumat mulai 12.45",
   },
 
-  /** Rating Google Maps tiap cabang (dicek 22 Okt 2026). Perbarui kalau angkanya sudah jauh berubah. */
+  /** Rating Google Maps tiap cabang (dicek 2 Jan 2027). Perbarui kalau angkanya sudah jauh berubah. */
   ratings: {
     title: "Kata pembeli di Google Maps",
-    note: "Rating Google Maps, Oktober 2026",
+    note: "Rating Google Maps, Januari 2027",
     items: [
-      { branch: "Sumber", rating: "4,7", count: "453 ulasan" },
-      { branch: "Ciledug", rating: "4,7", count: "169 ulasan" },
-      { branch: "Cipto", rating: "4,5", count: "409 ulasan" },
+      { branch: "Ciledug", rating: "4,7", count: "172 ulasan" },
+      { branch: "Sumber", rating: "4,6", count: "463 ulasan" },
+      { branch: "Cipto", rating: "4,5", count: "420 ulasan" },
     ],
   },
 

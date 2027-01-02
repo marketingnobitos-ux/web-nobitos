@@ -38,6 +38,7 @@ type MenuCategoryData = {
  * Menu resmi cabang Cipto (kiriman Fran, 22 Okt 2026). Kategori dipecah dari "Makanan" supaya mudah dibaca;
  * nama & harga persis seperti daftar menu. Deskripsi hanya untuk menu andalan.
  * Semua lauk hanya digoreng, tidak ada menu bakar (Fran 21 Des 2026).
+ * Patokan tunggal: menu lampu lightbox 77,9 x 58,3 cm (Fran 2 Jan 2027: "menu fix ini"), disalin di Fakta Brand Aminoto bagian 4.
  */
 export const AMINOTO_MENU: MenuCategoryData[] = [
   {
@@ -48,19 +49,19 @@ export const AMINOTO_MENU: MenuCategoryData[] = [
         price: 18000,
         featured: true,
         imageUrl: "/brands/aminoto/foto/kartu-pecel-lele.webp",
-        description: "Lele goreng garing dengan sambal dadak dan lalapan.",
+        description: "Lele goreng garing dengan sambel dadak dan lalapan.",
       },
       {
-        name: "Ayam Negri",
+        name: "Ayam Negeri",
         price: 23000,
         portion: "per porsi",
         featured: true,
         imageUrl: "/brands/aminoto/foto/kartu-ayam.webp",
-        description: "Ayam goreng per porsi, lengkap dengan sambal dadak.",
+        description: "Ayam goreng per porsi, lengkap dengan sambel dadak.",
       },
+      { name: "Nila", price: 25000 },
       { name: "Ayam Kampung", price: 30000, portion: "per porsi" },
       { name: "Bebek", price: 33000, portion: "per porsi" },
-      { name: "Nila", price: 25000 },
       { name: "Gurame", price: 35000 },
     ],
   },
@@ -74,27 +75,27 @@ export const AMINOTO_MENU: MenuCategoryData[] = [
         price: 5000,
         featured: true,
         imageUrl: "/brands/aminoto/foto/kartu-sate.webp",
-        description: "Teman makan paling dicari, pas disandingkan dengan ayam dan sambal dadak.",
+        description: "Teman makan paling dicari, pas disandingkan dengan ayam dan sambel dadak.",
       },
       { name: "Sate Kulit", price: 7000 },
       { name: "Kepala Ayam", price: 7000 },
-      { name: "Telor Dadar / Ceplok", price: 7000 },
+      { name: "Telor", price: 7000 },
       { name: "Ati Ampela", price: 10000 },
       { name: "Cumi Asin", price: 10000 },
       { name: "Pete", price: 15000 },
     ],
   },
   {
-    name: "Sambal & Sayur",
+    name: "Sambel & Sayur",
     items: [
-      { name: "Sambal Korek", price: 7000 },
+      { name: "Sambel Korek", price: 7000 },
       { name: "Sambel Bawang", price: 7000 },
       {
-        name: "Sambel Dadak Xtra",
+        name: "Sambel Xtra",
         price: 10000,
         featured: true,
         imageUrl: "/brands/aminoto/foto/kartu-sambal.webp",
-        description: "Sambal dadak tambahan, diulek di cobek saat dipesan.",
+        description: "Sambel dadak tambahan, diulek di cobek saat dipesan.",
       },
       { name: "Sayur Asem", price: 7000 },
       { name: "Kol Goreng", price: 6000 },
@@ -106,24 +107,31 @@ export const AMINOTO_MENU: MenuCategoryData[] = [
     name: "Nasi & Kerupuk",
     items: [
       { name: "Nasi Putih", price: 5000 },
-      { name: "Krupuk 1 Bungkus", price: 5000 },
+      { name: "Krupuk", price: 5000 },
     ],
   },
   {
     name: "Minuman",
     items: [
+      { name: "Teh Manis Hangat", price: 5000 },
       { name: "Tawar Hangat", price: 3000 },
       { name: "Es Teh Tawar", price: 3000 },
       { name: "Es Teh Manis", price: 5000 },
-      { name: "Teh Pucuk", price: 5000 },
-      { name: "Air Mineral", price: 5000 },
-      { name: "Jeruk Panas", price: 7000 },
-      { name: "Nipis Madu", price: 7000 },
-      { name: "Samore", price: 8000 },
-      { name: "Es Teh Kampul", price: 8000 },
-      { name: "Es Tjampolay", price: 8000 },
       { name: "Es Jeruk", price: 10000 },
+      { name: "Jeruk Panas", price: 7000 },
+      { name: "Air Mineral", price: 5000 },
+      { name: "Samore", price: 8000 },
       { name: "Kopi Sunyaragi", price: 15000 },
+    ],
+  },
+  {
+    name: "Jus Buah",
+    items: [
+      { name: "Jus Jambu", price: 15000 },
+      { name: "Jus Alpukat", price: 15000 },
+      { name: "Jus Mangga", price: 15000 },
+      { name: "Jus Melon", price: 15000 },
+      { name: "Jus Buah Naga", price: 15000 },
     ],
   },
 ];

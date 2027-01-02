@@ -77,7 +77,7 @@ export const BAKMI_PAK_JOKO = {
     paragraphs: [
       // Asal-usul dikonfirmasi Fran 22 Okt 2026: Pak Joko asli Temanggung, jualan sejak 2026. Alasan ke Cirebon = narasi yang diminta Fran.
       "Pak Joko asli Temanggung, Jawa Tengah. Di sana, bakmi jowo dimasak satu per satu di atas anglo arang, dan cara itulah yang ia bawa ke Cirebon. Resepnya sederhana dan caranya tetap tradisional: wajan, arang, dan anglo.",
-      "Sejak 2026 warungnya buka di Kota Udang, karena Pak Joko ingin orang Cirebon bisa merasakan bakmi jowo seperti di kampung halamannya, tanpa harus jauh-jauh ke Temanggung.",
+      "Sejak 2026 outletnya buka di Kota Udang, karena Pak Joko ingin orang Cirebon bisa merasakan bakmi jowo seperti di kampung halamannya, tanpa harus jauh-jauh ke Temanggung.",
       "Karena dimasak di atas bara, setiap porsi butuh waktu. Tapi dari situ datang aroma *smoky* yang nggak bisa ditiru kompor biasa, bercampur bumbu medok yang bikin nagih.",
       "Tempatnya dibuat buat santai. Datang sore bareng teman, makan malam sama keluarga, atau mampir sendiri habis kerja. Yang datang dari anak muda sampai orang tua.",
     ],
@@ -98,7 +98,7 @@ export const BAKMI_PAK_JOKO = {
     {
       slug: "kartini",
       name: "Kartini",
-      address: "Jl. Kartini, belakang Masjid At-Taqwa, Kebonbaru, Kejaksan, Kota Cirebon",
+      address: "Jl. Kartini No.4 (belakang Masjid At-Taqwa), Kebonbaru, Kec. Kejaksan, Kota Cirebon",
       // Fran 8 Des 2026: tutup 23.00 (sempat ditulis 23.30), sama dengan Google Maps.
       hours: "16.00 – 23.00, Rabu libur",
       openingHours: weeklyHours("16:00", "23:00", [DAY.RABU]),

@@ -1,11 +1,12 @@
-// Samakan isi DB empat brand dengan fakta terbaru (31 Des 2026), tanpa seed ulang.
+// Samakan isi DB empat brand dengan fakta terbaru (31 Des 2026 dan 2 Jan 2027), tanpa seed ulang.
 // Seed (aminoto:seed, apw:seed, bolu:sync) menimpa menu, halaman, promo & album hasil edit Admin; skrip ini tidak.
 //
 // Yang dikoreksi:
-//   - Aminoto: alamat, titik peta & WhatsApp Cipto (pindah ke No.93); keterangan "bisa dibakar" di menu; jenis masakan.
-//   - Bakmi Pak Joko: jam Kartini 16.00–23.00 (Rabu libur).
-//   - APW: cabang Cipto 2 & Ciledug dibuat kalau belum ada; deskripsi Google Beranda jadi 4 cabang.
-//   - Bolu Sunyaragi: "khas Cirebon" di profil & jenis masakan; patokan di alamat Kedawung.
+//   - Aminoto: alamat, titik peta & WhatsApp Cipto (pindah ke No.93); jenis masakan; menu disamakan dengan menu fix
+//     (lightbox, Fran 2 Jan 2027): nama, urutan, item baru, dan 4 minuman yang sudah tidak dijual dihapus.
+//   - Bakmi Pak Joko: jam Kartini 16.00–23.00 (Rabu libur); nomor jalan di alamat Kartini.
+//   - APW: cabang Cipto 2 & Ciledug dibuat kalau belum ada; deskripsi Google Beranda jadi 4 cabang; kelurahan Ciledug.
+//   - Bolu Sunyaragi: "khas Cirebon" di profil & jenis masakan; patokan di alamat Kedawung; judul Google Beranda.
 //
 // Aturan aman: satu nilai hanya diganti kalau isinya masih persis nilai lama. Kalau sudah diubah di Admin, nilai itu
 // dilewati dan dilaporkan. Semua perubahan dalam satu transaksi. Idempoten: dijalankan lagi tidak mengubah apa pun.
@@ -16,7 +17,7 @@
 //   npm run koreksi:fakta -- --izinkan-vps --jalankan    (tulis ke VPS, setelah backup DB)
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { AMINOTO_BRANCHES } from "../src/data/brands/aminoto";
-import { APW_BRANCHES } from "../src/data/brands/apw";
+import { APW_BRANCHES, APW_CILEDUG } from "../src/data/brands/apw";
 import { BAKMI_PAK_JOKO } from "../src/data/brands/bakmi-pak-joko";
 import { AMINOTO_BRAND, AMINOTO_MENU, AMINOTO_SLUG } from "./aminoto";
 import { APW_SLUG } from "./apw";
@@ -74,32 +75,66 @@ async function koreksiAminoto(tx: Tx) {
     if (Object.keys(data).length) await tx.branch.update({ where: { id: row.id }, data });
   }
 
-  const BAKAR = "Bisa dibakar +Rp2.000";
-  const OLD_PORTION: Record<string, string> = {
-    "Ayam Negri": `per porsi · ${BAKAR}`,
-    "Ayam Kampung": `per porsi · ${BAKAR}`,
-    Bebek: `per porsi · ${BAKAR}`,
-    Nila: BAKAR,
-    Gurame: BAKAR,
-  };
-  const menu = AMINOTO_MENU.flatMap((c) => c.items);
-  for (const [name, oldPortion] of Object.entries(OLD_PORTION)) {
-    const item = await tx.menuItem.findFirst({ where: { brandId: brand.id, name } });
-    if (!item) {
-      missing(`Menu ${name}`);
-      continue;
-    }
-    const next = menu.find((m) => m.name === name)!;
-    const portion = next.portion ?? null;
-    if (needsChange(`Menu ${name}, porsi`, item.portion, oldPortion, portion)) await tx.menuItem.update({ where: { id: item.id }, data: { portion } });
-    if (name !== "Ayam Negri") continue;
-    const description = next.description ?? null;
-    if (needsChange(`Menu ${name}, deskripsi`, item.description, "Ayam per porsi, digoreng atau dibakar di atas bara, lengkap dengan sambal dadak.", description))
-      await tx.menuItem.update({ where: { id: item.id }, data: { description } });
-  }
+  await koreksiMenuAminoto(tx, brand.id);
 
   if (needsChange("Jenis masakan", brand.servesCuisine, ["Pecel Lele", "Ikan Bakar"], AMINOTO_BRAND.servesCuisine))
     await tx.brand.update({ where: { id: brand.id }, data: { servesCuisine: AMINOTO_BRAND.servesCuisine } });
+}
+
+/** Nama kategori & item lama -> nama di menu fix. */
+const AMINOTO_RENAME: Record<string, string> = {
+  "Sambal & Sayur": "Sambel & Sayur",
+  "Ayam Negri": "Ayam Negeri",
+  "Telor Dadar / Ceplok": "Telor",
+  "Sambal Korek": "Sambel Korek",
+  "Sambel Dadak Xtra": "Sambel Xtra",
+  "Krupuk 1 Bungkus": "Krupuk",
+};
+/** Tidak ada di menu fix. Harga ikut dicek supaya item yang sudah diubah di Admin tidak ikut terhapus. */
+const AMINOTO_REMOVED: Record<string, number> = { "Teh Pucuk": 5000, "Nipis Madu": 7000, "Es Teh Kampul": 8000, "Es Tjampolay": 8000 };
+
+/** Samakan menu dengan AMINOTO_MENU: nama, harga, deskripsi, urutan. Foto & tanda andalan di Admin tidak disentuh. */
+async function koreksiMenuAminoto(tx: Tx, brandId: string) {
+  for (const [name, price] of Object.entries(AMINOTO_REMOVED)) {
+    const item = await tx.menuItem.findFirst({ where: { brandId, name } });
+    if (!item) console.log(`= Menu ${name}: sudah tidak ada`);
+    else if (needsChange(`Menu ${name}, dihapus`, item.price, price, null)) await tx.menuItem.delete({ where: { id: item.id } });
+  }
+
+  const oldName = (next: string) => Object.keys(AMINOTO_RENAME).find((k) => AMINOTO_RENAME[k] === next) ?? next;
+  for (const [ci, cat] of AMINOTO_MENU.entries()) {
+    let category = await tx.menuCategory.findFirst({ where: { brandId, name: { in: [cat.name, oldName(cat.name)] } } });
+    if (!category) {
+      changes++;
+      console.log(`✔ Kategori ${cat.name} dibuat`);
+      category = await tx.menuCategory.create({ data: { brandId, name: cat.name, order: ci } });
+    } else if (needsChange(`Kategori ${cat.name}, nama`, category.name, oldName(cat.name), cat.name)) {
+      await tx.menuCategory.update({ where: { id: category.id }, data: { name: cat.name } });
+    }
+
+    for (const [ii, item] of cat.items.entries()) {
+      const row = await tx.menuItem.findFirst({ where: { brandId, name: { in: [item.name, oldName(item.name)] } } });
+      if (!row) {
+        changes++;
+        console.log(`✔ Menu ${item.name} ${item.price} dibuat di ${cat.name}`);
+        const { featured, ...fields } = item;
+        await tx.menuItem.create({ data: { brandId, categoryId: category.id, ...fields, isFeatured: featured ?? false, order: ii } });
+        continue;
+      }
+      const data: Prisma.MenuItemUpdateInput = {};
+      if (needsChange(`Menu ${item.name}, nama`, row.name, oldName(item.name), item.name)) data.name = item.name;
+      // Harga semua item lama sudah sama dengan menu fix; kalau beda berarti diubah di Admin, jadi hanya dilaporkan.
+      needsChange(`Menu ${item.name}, harga`, row.price, item.price, item.price);
+      const description = item.description ?? null;
+      if (needsChange(`Menu ${item.name}, deskripsi`, row.description, description?.replace("sambel dadak", "sambal dadak").replace("Sambel dadak", "Sambal dadak") ?? null, description)) data.description = description;
+      if (row.order !== ii) {
+        changes++;
+        console.log(`✔ Menu ${item.name}, urutan ${row.order} -> ${ii}`);
+        data.order = ii;
+      }
+      if (Object.keys(data).length) await tx.menuItem.update({ where: { id: row.id }, data });
+    }
+  }
 }
 
 async function koreksiBakmi(tx: Tx) {
@@ -109,6 +144,8 @@ async function koreksiBakmi(tx: Tx) {
   const row = await tx.branch.findFirst({ where: { brandId: brand.id, name: kartini.name }, include: { hours: true } });
   if (!row) return missing("Cabang Kartini");
 
+  if (needsChange("Kartini, alamat", row.address, "Jl. Kartini, belakang Masjid At-Taqwa, Kebonbaru, Kejaksan, Kota Cirebon", kartini.address))
+    await tx.branch.update({ where: { id: row.id }, data: { address: kartini.address } });
   if (needsChange("Kartini, teks jam", row.openHours, "16.00 – 23.30, Rabu libur", kartini.hours))
     await tx.branch.update({ where: { id: row.id }, data: { openHours: kartini.hours } });
 
@@ -132,6 +169,11 @@ async function koreksiApw(tx: Tx) {
     console.log(`✔ Cabang ${b.name} dibuat\n    ${b.address}\n    ${b.openHours}`);
     await tx.branch.create({ data: { brandId: brand.id, ...fields, phone: null, order, hours: { create: hours } } });
   }
+
+  const ciledug = await tx.branch.findFirst({ where: { brandId: brand.id, name: APW_CILEDUG.name } });
+  if (!ciledug) missing("Cabang Ciledug");
+  else if (needsChange("Ciledug, alamat", ciledug.address, "Dekat pintu tol Ciledug, Kec. Ciledug, Kabupaten Cirebon 45188", APW_CILEDUG.address))
+    await tx.branch.update({ where: { id: ciledug.id }, data: { address: APW_CILEDUG.address } });
 
   const where = { brandId_pageKey_sectionKey: { brandId: brand.id, pageKey: "seo", sectionKey: "halaman" } };
   const seo = await tx.pageContent.findUnique({ where });
@@ -158,6 +200,19 @@ async function koreksiBolu(tx: Tx) {
   if (!kedawung) missing("Cabang Kedawung");
   else if (needsChange("Kedawung, alamat", kedawung.address, "Jl. Raya Kedawung, Kemlakagede, Kec. Tengah Tani, Kabupaten Cirebon 45153", address))
     await tx.branch.update({ where: { id: kedawung.id }, data: { address } });
+
+  // Judul Google Beranda: orang mencari "bolu gulung" & "oleh oleh cirebon"; judul otomatis dari tagline tidak memuat keduanya.
+  const seoKey = { brandId: brand.id, pageKey: "seo", sectionKey: "halaman" };
+  const home = {
+    title: "Bolu Sunyaragi — Bolu Gulung & Oleh-Oleh dari Cirebon",
+    description: "Bolu gulung, kue, dan roti buat oleh-oleh dari Cirebon. 3 outlet: Kartini, Kedawung, dan Stasiun Kejaksan. Lihat menu, harga, jam buka & lokasi.",
+  };
+  const seo = await tx.pageContent.findUnique({ where: { brandId_pageKey_sectionKey: seoKey } });
+  const seoData = (seo?.data ?? {}) as Prisma.JsonObject;
+  if (needsChange("Judul & deskripsi Google Beranda", seoData["/"], null, home)) {
+    const data = { ...seoData, "/": home };
+    await tx.pageContent.upsert({ where: { brandId_pageKey_sectionKey: seoKey }, create: { ...seoKey, data }, update: { data } });
+  }
 
   const where = { brandId_pageKey_sectionKey: { brandId: brand.id, pageKey: "story", sectionKey: "profile" } };
   const profile = await tx.pageContent.findUnique({ where });

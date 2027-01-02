@@ -7,6 +7,7 @@ import TungkuBranches from "@/components/templates/tungku/TungkuBranches";
 import RestaurantJsonLd from "@/components/public/RestaurantJsonLd";
 import PageJsonLd from "@/components/public/PageJsonLd";
 import { requireActiveBrand } from "@/lib/active-brand";
+import { getAngloBranches } from "@/lib/anglo-branches";
 import { prisma } from "@/lib/prisma";
 import { branchNames, brandPageMetadata, joinNames } from "@/lib/seo";
 
@@ -18,9 +19,14 @@ export function generateMetadata() {
       const b = await prisma.branch.findFirst({ where: { brandId: brand.id }, orderBy: { order: "asc" }, select: { address: true, openHours: true } });
       return { title: "Lokasi & Jam Buka", description: `${brand.name}: ${[b?.address, b?.openHours && `Buka ${b.openHours}`].filter(Boolean).join(". ")}.`, path: "/cabang" };
     }
+    // WhatsApp hanya disebut kalau ada cabang yang punya nomornya (APW belum punya).
+    const hasWhatsapp =
+      brand.template === "ANGLO"
+        ? (await getAngloBranches(brand.id)).some((b) => b.whatsapp)
+        : (await prisma.branch.count({ where: { brandId: brand.id, whatsapp: { not: null } } })) > 0;
     return {
       title: "Cabang & Kontak",
-      description: `Alamat, jam buka, WhatsApp & Google Maps ${names.length} cabang ${brand.name}: ${joinNames(names)}.`,
+      description: `Alamat, jam buka${hasWhatsapp ? ", WhatsApp" : ""} & Google Maps ${names.length} cabang ${brand.name}: ${joinNames(names)}.`,
       path: "/cabang",
     };
   });
