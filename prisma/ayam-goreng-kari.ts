@@ -12,7 +12,7 @@ const DOMAIN = "ayamgorengkaripakjoko.web.id";
 
 const BRAND = {
   slug: SLUG,
-  name: "Ayam Goreng Kari Pedas Pak Joko",
+  name: "Ayam Goreng Kari Pak Joko", // sama dengan profil Google; "Pedas" hanya di logo
   tagline: "Ayam goreng garing disiram kuah kari pedas",
   colorPrimary: "#D94309",
   colorSecondary: "#FAF7F2",
@@ -23,6 +23,7 @@ const BRAND = {
   logoUrl: "/brands/ayam-goreng-kari/foto/logo-horizontal.webp",
   faviconUrl: "/brands/ayam-goreng-kari/favicon.png",
   instagramUrl: "https://www.instagram.com/ayamgorengkari.pakjoko/",
+  tiktokUrl: "https://www.tiktok.com/@ayamgorengkari.pakjoko",
   servesCuisine: ["Ayam Goreng Kari", "Bebek Goreng"],
   isPublished: false,
 };

@@ -2,7 +2,7 @@
 // dirender di Beranda & Cabang.
 // Aturan: tidak ada data karangan. Field yang nilainya belum ada di DB / src/data/brands tidak dirender.
 import type { Brand } from "@prisma/client";
-import { KARI_PHOTOS } from "@/data/brands/ayam-goreng-kari";
+import { KARI_PHOTOS, KARI_SOCIALS } from "@/data/brands/ayam-goreng-kari";
 import { getAngloBranches } from "@/lib/anglo-branches";
 import { formatRupiah, slugify, toIntlPhone } from "@/lib/format";
 import { SCHEMA_DAYS, isCompleteWeek, type DayHours } from "@/lib/hours";
@@ -20,6 +20,17 @@ const BUSINESS_TYPE: Record<string, string> = {
 const BUSINESS_PHOTOS: Record<string, string[]> = {
   "ayam-goreng-kari": [KARI_PHOTOS.piring.src, KARI_PHOTOS.kariNasi.src, KARI_PHOTOS.nampan.src],
 };
+
+/** Nama lain yang juga dipakai brand (mis. tulisan di logo), supaya Google mengenalinya sebagai usaha yang sama. */
+const ALTERNATE_NAME: Record<string, string> = {
+  "ayam-goreng-kari": "Ayam Goreng Kari Pedas Pak Joko", // tulisan di logo; `name` mengikuti profil Google
+};
+
+/** Semua akun resmi brand untuk sameAs dan llms.txt: kolom Brand + akun yang masih ditulis di kode. */
+export function socialUrls(brand: Brand): string[] {
+  const extra = brand.slug === "ayam-goreng-kari" ? Object.values(KARI_SOCIALS) : [];
+  return [brand.instagramUrl, brand.tiktokUrl, ...extra].filter((u): u is string => Boolean(u));
+}
 
 type BranchSource = {
   key: string;
@@ -100,14 +111,16 @@ export async function restaurantJsonLd(brand: Brand): Promise<JsonLd | null> {
 
   const url = (path: string) => new URL(path, origin).toString();
   const image = BUSINESS_PHOTOS[brand.slug]?.map(url) ?? url(brand.logoUrl ?? ogImage(brand).url);
-  const sameAs = [brand.instagramUrl, brand.tiktokUrl].filter(Boolean);
+  const sameAs = socialUrls(brand);
 
   const restaurants = branches.map((b) => {
     const phone = b.phone ?? b.whatsapp;
     return compact({
       "@type": BUSINESS_TYPE[brand.slug] ?? "Restaurant",
       "@id": url(`/cabang#${b.key}`),
-      name: `${brand.name} — ${b.name}`,
+      // Satu outlet: nama persis brand, sama dengan profil Google. Lebih dari satu: dibedakan dengan nama cabang.
+      name: branches.length === 1 ? brand.name : `${brand.name} — ${b.name}`,
+      alternateName: ALTERNATE_NAME[brand.slug],
       url: url("/cabang"),
       image,
       address: b.address ? postalAddress(b.address) : undefined,
@@ -150,15 +163,16 @@ export function postalAddress(text: string): JsonLd {
 export async function siteJsonLd(brand: Brand): Promise<JsonLd> {
   const origin = await siteOrigin(brand.id);
   const url = (path: string) => new URL(path, origin).toString();
-  const sameAs = [brand.instagramUrl, brand.tiktokUrl].filter(Boolean);
+  const sameAs = socialUrls(brand);
   return {
     "@context": "https://schema.org",
     "@graph": [
-      compact({ "@type": "WebSite", "@id": url("/#website"), url: url("/"), name: brand.name, inLanguage: "id-ID", publisher: { "@id": url("/#organization") } }),
+      compact({ "@type": "WebSite", "@id": url("/#website"), url: url("/"), name: brand.name, alternateName: ALTERNATE_NAME[brand.slug], inLanguage: "id-ID", publisher: { "@id": url("/#organization") } }),
       compact({
         "@type": "Organization",
         "@id": url("/#organization"),
         name: brand.name,
+        alternateName: ALTERNATE_NAME[brand.slug],
         url: url("/"),
         logo: brand.logoUrl ? url(brand.logoUrl) : undefined,
         description: brand.tagline,

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { Brand } from "@prisma/client";
+import KariSocials from "@/components/templates/kari/KariSocials";
 import { KARI_NAV, Photo, rapat } from "@/components/templates/kari/shared";
 import { KARI_NEIGHBOR, KARI_PHOTOS } from "@/data/brands/ayam-goreng-kari";
 import { mapsLink } from "@/lib/format";
 import { summarizeWeek } from "@/lib/hours";
 import { prisma } from "@/lib/prisma";
-import { socialHandle } from "@/lib/site";
 import { kariText } from "@/lib/template-text";
 import { branchKey, trackName } from "@/lib/track";
 
@@ -16,7 +16,8 @@ export default async function KariFooter({ brand }: { brand: Brand }) {
   ]);
   return (
     <footer className="kr-blok mt-16 border-t border-[var(--kr-garis)] md:mt-24">
-      <div className="kr-wrap grid gap-10 py-14 sm:grid-cols-2 md:py-20 lg:grid-cols-[auto_1fr_auto_auto] lg:gap-16">
+      <KariSocials title={t.footer.social} name={brand.name} instagramUrl={brand.instagramUrl} tiktokUrl={brand.tiktokUrl} />
+      <div className="kr-wrap grid gap-10 border-t border-[var(--kr-garis)] py-14 sm:grid-cols-2 md:py-20 lg:grid-cols-[auto_1fr_auto_auto] lg:gap-16">
         <Photo photo={KARI_PHOTOS.logo} sizes="200px" className="h-auto w-[200px]" />
         <div className="space-y-6">
           {branches.map((b) => (
@@ -41,13 +42,6 @@ export default async function KariFooter({ brand }: { brand: Brand }) {
           </ul>
         </nav>
         <ul className="space-y-3">
-          {brand.instagramUrl && (
-            <li>
-              <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" data-track={trackName("ig")} className="kr-tautan break-all">
-                {socialHandle(brand.instagramUrl)}
-              </a>
-            </li>
-          )}
           <li>
             <a href={KARI_NEIGHBOR.url} className="kr-tautan">
               {KARI_NEIGHBOR.name}

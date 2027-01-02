@@ -87,7 +87,7 @@ export const BAKMI_PAK_JOKO = {
   neighbor: {
     branchSlug: "kartini",
     intro: "Siang juga ada, di tempat yang sama:",
-    name: "Ayam Goreng Kari Pedas Pak Joko",
+    name: "Ayam Goreng Kari Pak Joko",
     note: "buka dari jam 10.00.",
     url: "https://ayamgorengkaripakjoko.web.id",
   },

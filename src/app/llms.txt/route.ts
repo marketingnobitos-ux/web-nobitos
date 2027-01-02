@@ -3,6 +3,7 @@
 import { brandFromHost, brandCity, siteOrigin } from "@/lib/seo";
 import { getAngloBranches } from "@/lib/anglo-branches";
 import { formatRupiah } from "@/lib/format";
+import { socialUrls } from "@/lib/jsonld";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +28,7 @@ export async function GET() {
   ]);
 
   const cuisine = brand.servesCuisine.join(", ");
+  const socials = socialUrls(brand);
   const lines = [
     `# ${brand.name}`,
     "",
@@ -44,7 +46,7 @@ export async function GET() {
       [`- ${b.name}: ${b.address}`, b.openHours && `Jam: ${b.openHours}`, b.whatsapp && `WhatsApp: ${b.whatsapp}`, b.mapsUrl && `Maps: ${b.mapsUrl}`].filter(Boolean).join(". "),
     ),
     ...(featured.length ? ["", "## Menu andalan", ...featured.map((i) => `- ${i.name}: ${formatRupiah(i.price)}${i.portion ? ` (${i.portion})` : ""}`)] : []),
-    ...([brand.instagramUrl, brand.tiktokUrl].some(Boolean) ? ["", "## Media sosial", ...[brand.instagramUrl, brand.tiktokUrl].filter(Boolean).map((u) => `- ${u}`)] : []),
+    ...(socials.length ? ["", "## Media sosial", ...socials.map((u) => `- ${u}`)] : []),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

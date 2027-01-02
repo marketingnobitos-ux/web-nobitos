@@ -80,7 +80,13 @@ export const KARI = {
     payment: "Tunai, transfer, dan QRIS",
     order: "Pesan langsung di outlet",
   },
-  footer: { note: "Web ini berisi menu dan lokasi. Pesan langsung di outlet." },
+  footer: { social: "biar nggak ketinggalan, *ikuti terus* kari[nya]", note: "Web ini berisi menu dan lokasi. Pesan langsung di outlet." },
+};
+
+/** Akun yang belum punya kolom di tabel Brand; Instagram dan TikTok dibaca dari Brand (Admin). */
+export const KARI_SOCIALS = {
+  threads: "https://www.threads.com/@ayamgorengkari.pakjoko",
+  facebook: "https://www.facebook.com/profile.php?id=61595421868548",
 };
 
 /** Jam Bakmi Jowo Pak Joko di outlet yang sama, untuk perbandingan jam buka. */

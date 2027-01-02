@@ -190,6 +190,7 @@ export const TEMPLATE_TEXT_FIELDS: Partial<Record<BrandTemplate, TextGroup[]>> =
         // Jam buka tidak di sini: dibaca dari Admin > Lokasi & Jam Buka.
         { path: "cabang.title", label: "Lokasi — judul" },
         { path: "cabang.payment", label: "Lokasi — cara bayar" },
+        { path: "footer.social", label: "Footer — judul media sosial" },
         { path: "footer.note", label: "Catatan footer" },
       ],
     },
