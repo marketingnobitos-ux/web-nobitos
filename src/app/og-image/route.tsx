@@ -40,7 +40,8 @@ export async function GET() {
           <div style={{ fontSize: brand.name.length > 24 ? 76 : 96, fontWeight: 700, lineHeight: 1.05 }}>{brand.name}</div>
           {brand.tagline && <div style={{ marginTop: 28, fontSize: 40, opacity: 0.85 }}>{brand.tagline}</div>}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, opacity: 0.75 }}>
+        {/* Dua baris: daftar cabang yang panjang menabrak alamat web kalau sebaris. */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 28, opacity: 0.75 }}>
           <div>{names.length > 1 ? `${names.length} cabang · ${names.join(" · ")}` : (names[0] ?? "")}</div>
           <div>{origin.hostname}</div>
         </div>
