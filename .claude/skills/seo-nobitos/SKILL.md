@@ -15,7 +15,7 @@ file ini memberi konteks proyek supaya hasilnya tepat dan aman.
 | Pecel Lele Sambel Dadak Aminoto | pecelleleaminoto.web.id | DADAK | 3 cabang: Cipto, Sumber, Ciledug |
 | Bolu Sunyaragi | bolusunyaragi.web.id | EDITORIAL | 3 cabang; ada /galeri; foto produk masih placeholder |
 | Bakmi Jowo Anglo Pak Joko | bakmijowopakjoko.web.id | ANGLO | 2 cabang: Kartini, Ciperna |
-| Ayam Panggang Wicaksono (APW) | ayampanggangwicaksono.web.id | GERABAH | 2 cabang: Kesambi, Sumber. Cipto = data contoh, jangan dipakai |
+| Ayam Panggang Wicaksono (APW) | ayampanggangwicaksono.web.id | GERABAH | 4 cabang: Kesambi, Sumber, Cipto 2, Ciledug (dibetulkan 2 Jan 2027) |
 | Ayam Goreng Kari Pedas Pak Joko | ayamgorengkaripakjoko.web.id | KARI | 1 outlet: Kartini (satu tempat dengan Bakmi). Tayang 31 Des 2026 |
 
 - `nobitos.web.id` = Admin (robots `Disallow: /`), bukan situs publik.
