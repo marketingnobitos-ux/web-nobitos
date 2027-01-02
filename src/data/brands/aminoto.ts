@@ -11,13 +11,13 @@ import { DAY, weeklyHours, type DayHours } from "@/lib/hours";
  */
 const F = "/brands/aminoto/foto";
 export const AMINOTO_IMAGES = {
-  heroMenu: { src: `${F}/hero-menu-meja.webp`, srcHp: `${F}/hero-menu-meja-hp.webp`, alt: "Nasi, ayam goreng, tahu, tempe, lalapan, dan sambal dadak di meja kayu" },
+  heroMenu: { src: `${F}/hero-menu-meja.webp`, srcHp: `${F}/hero-menu-meja-hp.webp`, alt: "Nasi, ayam goreng, tahu, tempe, lalapan, dan sambel dadak di meja kayu" },
   heroCerita: { src: `${F}/hero-cerita.webp`, alt: "Pembeli antre di depan papan menu Sambel Dadak Aminoto" },
   heroCabang: { src: `${F}/hero-cabang.webp`, alt: "Tempat makan Aminoto di malam hari" },
-  panelLauk: { src: `${F}/strip-ayam.webp`, alt: "Ayam goreng dengan tahu, tempe, timun, dan sambal dadak" },
+  panelLauk: { src: `${F}/strip-ayam.webp`, alt: "Ayam goreng dengan tahu, tempe, timun, dan sambel dadak" },
   latar: { src: `${F}/latar-ramai.webp`, alt: "Papan nama Aminoto di atas ruang makan" },
-  catering: { src: `${F}/catering-sebar.webp`, alt: "Sate usus, nasi ayam, kangkung, dan sambal dadak tersaji di meja" },
-  sambal: { src: `${F}/sambal-cobek.webp`, alt: "Sambal dadak merah di cobek batu" },
+  catering: { src: `${F}/catering-sebar.webp`, alt: "Sate usus, nasi ayam, kangkung, dan sambel dadak tersaji di meja" },
+  sambal: { src: `${F}/sambal-cobek.webp`, alt: "Sambel dadak merah di cobek batu" },
   /** Piring dari atas, dipotong bulat dengan latar transparan. */
   plates: {
     lele: { src: `${F}/piring-lele.webp`, alt: "Lele goreng dengan tahu, tempe, timun, dan lalapan di cobek batu, dilihat dari atas" },
@@ -27,10 +27,10 @@ export const AMINOTO_IMAGES = {
   },
   strip: [
     { src: `${F}/strip-lele.webp`, alt: "Dua ekor lele goreng dengan tahu, tempe, dan jeruk limau" },
-    { src: `${F}/strip-sambal.webp`, alt: "Nasi, ayam goreng, tahu, dan sambal dadak" },
-    { src: `${F}/strip-sate.webp`, alt: "Sate usus dengan lalapan dan sambal dadak" },
+    { src: `${F}/strip-sambal.webp`, alt: "Nasi, ayam goreng, tahu, dan sambel dadak" },
+    { src: `${F}/strip-sate.webp`, alt: "Sate usus dengan lalapan dan sambel dadak" },
     { src: `${F}/strip-makan.webp`, alt: "Tangan menyuwir lele goreng di cobek" },
-    { src: `${F}/strip-ayam.webp`, alt: "Ayam goreng dengan bawang goreng, tahu, tempe, dan sambal" },
+    { src: `${F}/strip-ayam.webp`, alt: "Ayam goreng dengan bawang goreng, tahu, tempe, dan sambel" },
     { src: `${F}/strip-kangkung.webp`, alt: "Tumis kangkung bertabur bawang goreng" },
     { src: `${F}/strip-nasi.webp`, alt: "Nasi putih, ayam goreng, tahu, tempe, kol, dan timun" },
   ],
@@ -84,7 +84,7 @@ export const AMINOTO = {
   hoursNote: "Jumat mulai 12.45",
 
   hero: {
-    title: "Sambalnya diulek pas kamu pesan.",
+    title: "Sambelnya diulek pas kamu pesan.",
     sub: "Pecel lele, ayam, bebek, nila & gurame · Tiga cabang di Cirebon",
     cta: "Cari cabang terdekat",
   },
@@ -93,20 +93,20 @@ export const AMINOTO = {
   orbit: {
     words: ["Sambel", "Dadak"],
     ring: "Diulek pas kamu pesan · Pecel lele · Ayam · Bebek · Gurame · ",
-    sticker: "Sambal sudah termasuk",
+    sticker: "Sambel sudah termasuk",
     menuCta: "Lihat menu",
   },
 
-  /** Adegan zoom ke cobek sambal saat halaman digulir. */
+  /** Adegan zoom ke cobek sambel saat halaman digulir. */
   cobek: {
     lines: ["Cabai.", "Tomat.", "Cobek.", "Diulek sekarang."],
-    body: "Sambal dadak baru diulek waktu pesananmu masuk, dan sudah termasuk di harga menu.",
+    body: "Sambel dadak baru diulek waktu pesananmu masuk, dan sudah termasuk di harga menu.",
   },
 
   intro: {
     label: "Selamat datang di",
-    title: "Sambal dadak, diulek di cobek saat pesananmu masuk.",
-    body: "Bukan sambal yang disiapkan dari pagi. Cabai, tomat, dan bumbunya baru diulek waktu kamu pesan, dan sudah termasuk di harga menu.",
+    title: "Sambel dadak, diulek di cobek saat pesananmu masuk.",
+    body: "Bukan sambel yang disiapkan dari pagi. Cabai, tomat, dan bumbunya baru diulek waktu kamu pesan, dan sudah termasuk di harga menu.",
     cta: "Kenalan dengan Aminoto",
   },
 
@@ -136,7 +136,7 @@ export const AMINOTO = {
 
   branches: {
     title: "Tiga cabang, buka tiap hari.",
-    lead: "Cipto, Sumber, dan Ciledug. Datang langsung, pesan di kasir, sambalnya diulek saat itu juga.",
+    lead: "Cipto, Sumber, dan Ciledug. Datang langsung, pesan di kasir, sambelnya diulek saat itu juga.",
     cta: "Info lengkap cabang",
     pageTitle: "Cabang & kontak",
     pageSub: "Tiga cabang di Cirebon · Buka setiap hari 10.00–22.00, Jumat mulai 12.45",
@@ -153,25 +153,25 @@ export const AMINOTO = {
     ],
   },
 
-  closing: { left: "Sambalnya", right: "lagi diulek.", cta: "Cari cabang terdekat" },
+  closing: { left: "Sambelnya", right: "lagi diulek.", cta: "Cari cabang terdekat" },
 
   menu: {
     title: "Menu & harga",
-    sub: "Sambal dadak sudah termasuk · Nasi dihitung terpisah",
+    sub: "Sambel dadak sudah termasuk · Nasi dihitung terpisah",
     notes: ["Semua lauk utama digoreng.", "Ayam & bebek dijual per porsi.", "Harga dapat berubah sewaktu-waktu."],
   },
 
   story: {
-    title: "Sambal dadak, dari cobek ke piringmu.",
+    title: "Sambel dadak, dari cobek ke piringmu.",
     label: "Cerita kami",
     paragraphs: [
-      "Pecel Lele Sambel Dadak Aminoto berangkat dari satu hal sederhana: sambal paling enak itu sambal yang baru diulek. Karena itu sambal kami dibuat dadakan, diulek di cobek saat pesananmu masuk.",
-      "Lelenya digoreng sampai garing, ayam dan bebeknya dijual per porsi, dan ada juga nila serta gurame goreng. Sambalnya sudah termasuk di harga menu, tinggal pilih lauk dan nasinya.",
+      "Pecel Lele Sambel Dadak Aminoto berangkat dari satu hal sederhana: sambel paling enak itu sambel yang baru diulek. Karena itu sambel kami dibuat dadakan, diulek di cobek saat pesananmu masuk.",
+      "Lelenya digoreng sampai garing, ayam dan bebeknya dijual per porsi, dan ada juga nila serta gurame goreng. Sambelnya sudah termasuk di harga menu, tinggal pilih lauk dan nasinya.",
       "Sekarang Aminoto ada di tiga tempat di Cirebon: Cipto, Sumber, dan Ciledug. Buka setiap hari dari pukul 10.00 sampai 22.00 (hari Jumat mulai pukul 12.45, setelah salat Jumat), buat makan siang, makan malam, atau ramai-ramai bareng keluarga dan teman.",
     ],
     valuesTitle: "Yang kami jaga.",
     values: [
-      { title: "Diulek dadakan", body: "Sambal dibuat saat pesanan masuk, bukan dari pagi." },
+      { title: "Diulek dadakan", body: "Sambel dibuat saat pesanan masuk, bukan dari pagi." },
       { title: "Per porsi", body: "Ayam dan bebek dijual per porsi, pas buat sendiri." },
       { title: "Digoreng garing", body: "Lele, ayam, bebek, nila, dan gurame." },
       { title: "Tiga cabang", body: "Cipto, Sumber, Ciledug. Buka setiap hari." },

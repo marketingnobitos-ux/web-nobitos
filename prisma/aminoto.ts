@@ -14,7 +14,7 @@ export const AMINOTO_SLUG = "aminoto";
 export const AMINOTO_BRAND = {
   slug: AMINOTO_SLUG,
   name: "Pecel Lele Sambel Dadak Aminoto",
-  tagline: "Sambal diulek dadakan, khas Cirebon",
+  tagline: "Sambel diulek dadakan, khas Cirebon",
   // Hijau tua + stabilo (arahan Fran 22 Okt 2026), latar krem seperti referensi "kado".
   colorPrimary: "#0E3B2C",
   colorSecondary: "#F7F3E8",

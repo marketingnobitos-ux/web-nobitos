@@ -3,7 +3,8 @@
 //
 // Yang dikoreksi:
 //   - Aminoto: alamat, titik peta & WhatsApp Cipto (pindah ke No.93); jenis masakan; menu disamakan dengan menu fix
-//     (lightbox, Fran 2 Jan 2027): nama, urutan, item baru, dan 4 minuman yang sudah tidak dijual dihapus.
+//     (lightbox, Fran 2 Jan 2027): nama, urutan, item baru, dan 4 minuman yang sudah tidak dijual dihapus;
+//     ejaan "sambel" di tagline.
 //   - Bakmi Pak Joko: jam Kartini 16.00–23.00 (Rabu libur); nomor jalan di alamat Kartini.
 //   - APW: cabang Cipto 2 & Ciledug dibuat kalau belum ada; deskripsi Google Beranda jadi 4 cabang; kelurahan Ciledug.
 //   - Bolu Sunyaragi: "khas Cirebon" di profil & jenis masakan; patokan di alamat Kedawung; judul Google Beranda.
@@ -54,7 +55,7 @@ function missing(label: string) {
 }
 
 async function brandOf(tx: Tx, slug: string) {
-  return tx.brand.findUniqueOrThrow({ where: { slug }, select: { id: true, servesCuisine: true } });
+  return tx.brand.findUniqueOrThrow({ where: { slug }, select: { id: true, servesCuisine: true, tagline: true } });
 }
 
 async function koreksiAminoto(tx: Tx) {
@@ -79,6 +80,8 @@ async function koreksiAminoto(tx: Tx) {
 
   if (needsChange("Jenis masakan", brand.servesCuisine, ["Pecel Lele", "Ikan Bakar"], AMINOTO_BRAND.servesCuisine))
     await tx.brand.update({ where: { id: brand.id }, data: { servesCuisine: AMINOTO_BRAND.servesCuisine } });
+  if (needsChange("Tagline", brand.tagline, "Sambal diulek dadakan, khas Cirebon", AMINOTO_BRAND.tagline))
+    await tx.brand.update({ where: { id: brand.id }, data: { tagline: AMINOTO_BRAND.tagline } });
 }
 
 /** Nama kategori & item lama -> nama di menu fix. */
